@@ -1,0 +1,102 @@
+---
+title: Un lecteur vidéo multilingue et des pages de cours repensées pour une plateforme d'apprentissage artistique
+client: Dessindigo
+summary: Refonte des parcours d'apprentissage d'une plateforme de cours de dessin en ligne lors de son passage au multilingue. Audit UX, analyse concurrentielle et conception du lecteur vidéo, désormais en production.
+year: 2025
+period: 11.2025 – 12.2025
+role: Stagiaire UI/UX
+team: 3 personnes
+deliverables: Benchmark, maquettes Figma, lecteur vidéo codé
+services: [Benchmark, Lecteur vidéo, Charte graphique]
+cover: ./cover.webp
+coverAlt: Page de cours de Dessindigo avec le nouveau lecteur vidéo, la progression de l'élève et la liste des chapitres
+order: 3
+featured: true
+---
+
+import lecteur from './lecteur.webp';
+import tableau from './tableau-de-bord.webp';
+
+## En 30 secondes
+
+- **Le problème.** Dessindigo passait au multilingue : le lecteur vidéo devait suivre, et l'accueil, la page de cours et le tableau de bord manquaient de clarté.
+- **La solution.** Un benchmark de 12 références et l'analyse de 8 concurrents, traduits en maquettes Figma, puis en un lecteur codé en Bootstrap.
+- **Le résultat.** Un lecteur multilingue codé et intégré au site, et trois pages repensées : accueil, page de cours et tableau de bord.
+
+## Le défi
+
+Avec le passage au multilingue, chaque cours devait pouvoir se suivre dans plusieurs langues, en pistes audio comme en sous-titres. Le lecteur vidéo existant n'avait pas été pensé pour cela. En parallèle, trois pages clés manquaient de clarté : l'accueil, la page de cours et le tableau de bord de l'élève.
+
+## Mon rôle
+
+J'ai mené ce projet en stage chez Hmonster, dans une équipe de trois personnes avec le directeur général et un spécialiste SEO/SEA. J'ai repensé le lecteur vidéo et trois pages clés :
+
+- Benchmark de 12 références et analyse de 8 concurrents
+- Lecteur multilingue : maquette, prototype et code Bootstrap
+- Accueil, page de cours et tableau de bord : maquettes Figma
+- Adaptation mobile et bases de la charte graphique
+
+Outils : Figma et Bootstrap.
+
+## La démarche
+
+Le projet s'est déroulé en trois phases. L'analyse a réuni le benchmark, l'analyse concurrentielle et la charte graphique. La conception a porté sur le lecteur vidéo, puis sur l'accueil, la page de cours et le tableau de bord. Le développement a couvert le code du lecteur et son intégration au site.
+
+### Deux analyses, quatre zones de travail
+
+Le lecteur et la page de cours reposent sur un benchmark large : lecteurs vidéo, design systems populaires et plateformes de cours. La page d'accueil et le tableau de bord s'appuient sur l'analyse des concurrents directs.
+
+### Compter pour décider, pas deviner
+
+J'ai réuni le maximum d'exemples, puis retenu les solutions les plus employées : ce que la majorité fait, les utilisateurs le connaissent déjà.
+
+- **Réponses aux commentaires :** 9 références sur 12 utilisent deux niveaux de réponses.
+- **Sous-titres :** 8 lecteurs sur 12 les proposent individuellement, 4 les regroupent.
+- **Images jointes aux commentaires :** 7 références sur 12 les affichent dans un format préétabli, 3 en taille pleine.
+
+### Un lecteur multilingue, responsive et codé
+
+Le nouveau lecteur propose les sous-titres et les pistes audio au choix, et donne accès aux chapitres en un clic. Il est adapté au mobile. Je l'ai codé en Bootstrap, puis il a été intégré tel quel au site.
+
+<Figure
+  src={lecteur}
+  alt="Le lecteur vidéo avant et après la refonte, en mobile et en ordinateur, avec les menus de langues, de pistes audio, de paramètres et de chapitres"
+  caption="Avant, puis après : des menus en liste pour les langues, les pistes audio, les paramètres et les chapitres."
+/>
+
+### Une page d'accueil plus courte et plus rassurante
+
+L'ancienne page empilait les formations les unes sous les autres. Inspirée de la structure de 8 concurrents directs, la nouvelle regroupe les formations en onglets, puis enchaîne chiffres clés, professeurs, avis, FAQ et actualité. Le visiteur trouve plus vite ce qu'il cherche et ce qui le rassure.
+
+### Apprendre, échanger et pratiquer au même endroit
+
+La page de cours s'organise autour du nouveau lecteur multilingue. Les chapitres, la description, les ressources et la discussion s'enchaînent dans un ordre clair. Les commentaires reprennent les pratiques dominantes du benchmark : réponses sur deux niveaux, mentions @ et images au format préétabli.
+
+### D'un profil figé à un tableau de bord vivant
+
+L'ancien espace « Mon profil » affichait des informations statiques. Le nouveau tableau de bord donne à l'élève une raison de revenir : reprendre ses derniers cours, suivre l'actualité, voir l'activité de la communauté et rejoindre le forum.
+
+<Figure
+  src={tableau}
+  alt="L'ancien espace Mon profil à gauche et le nouveau tableau de bord à droite"
+  caption="Avant, l'espace « Mon profil ». Après, un tableau de bord avec les derniers cours, l'actualité, l'activité de la communauté et le forum."
+/>
+
+## Résultats
+
+<Stats
+  items={[
+    { value: '6', label: 'langues en pistes audio et sous-titres' },
+    { value: '3', label: 'pages repensées : accueil, page de cours, tableau de bord' },
+    { value: '12', label: 'références analysées pour le benchmark' },
+    { value: '8', label: 'concurrents analysés pour l’accueil et le tableau de bord' },
+  ]}
+/>
+
+## Ce que je retiens
+
+**Compter avant de choisir.** Chiffrer les pratiques du benchmark a rendu chaque décision simple à expliquer et à défendre.
+
+**Le multilingue est une contrainte de design.** Des libellés longs comme « Deutsch (Synchronisation) » imposent des menus en liste, lisibles dans toutes les langues.
+
+**Impliquer les élèves plus tôt.** La prochaine fois, je ferais tester l'accueil et la page de cours par de vrais élèves, au lieu de m'appuyer seulement sur les concurrents.
