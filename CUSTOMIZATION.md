@@ -4,28 +4,27 @@ Use this guide when adapting Maria for your own portfolio.
 
 ## Site Settings
 
-Edit [src/config/site.ts](./src/config/site.ts) first. It holds your name and role, the default metadata, the canonical domain, the header button, the availability badge, the cookie banner switch, and your social links.
+Edit [src/config/site.ts](./src/config/site.ts) first. It holds your name and role, the default metadata, the canonical domain, the header button, the availability badge, and your social links.
 
 Set `siteConfig.siteUrl` before building for production. Canonical URLs, social image URLs, `robots.txt`, the sitemap, and JSON-LD all derive from it.
 
-| Key             | What it controls                                                                                   |
-| --------------- | -------------------------------------------------------------------------------------------------- |
-| `name`          | The wordmark in the header and footer, and the `<title>` suffix on every page                      |
-| `title`         | The homepage `<title>` and the default social title                                                |
-| `description`   | The default meta description                                                                       |
-| `siteUrl`       | The production domain, without a trailing slash                                                    |
-| `language`      | The `lang` attribute and the language in structured data                                           |
-| `locale`        | The Open Graph locale, for example `en_US`                                                         |
-| `dateLocale`    | How dates on the legal pages are written, for example `en-US` or `en-GB`                           |
-| `socialImage`   | The default Open Graph and Twitter/X image, a path in `public/`                                    |
-| `author`        | Your name, role, location, and email, used in the footer, CTAs, and JSON-LD                        |
-| `availability`  | The pill above the homepage headline; set `enabled: false` to remove it                            |
-| `action`        | The button at the end of the header and in the mobile menu                                         |
-| `resumePdf`     | A PDF in `public/` offered on the resume page; leave empty to hide the button                      |
-| `cookieConsent` | Set `enabled: false` to remove the cookie banner, dialog, and footer button                        |
-| `socials`       | The links in the footer; LinkedIn, Dribbble, Behance, Instagram, GitHub, and X get their own icons |
+| Key            | What it controls                                                                                   |
+| -------------- | -------------------------------------------------------------------------------------------------- |
+| `name`         | The wordmark in the header and footer, and the `<title>` suffix on every page                      |
+| `title`        | The homepage `<title>` and the default social title                                                |
+| `description`  | The default meta description                                                                       |
+| `siteUrl`      | The production domain, without a trailing slash                                                    |
+| `language`     | The `lang` attribute and the language in structured data                                           |
+| `locale`       | The Open Graph locale, for example `en_US`                                                         |
+| `dateLocale`   | How dates on the legal page are written, for example `fr-CH`                                       |
+| `socialImage`  | The default Open Graph and Twitter/X image, a path in `public/`                                    |
+| `author`       | Your name, role, location, and email, used in the footer, CTAs, and JSON-LD                        |
+| `availability` | The pill above the homepage headline; set `enabled: false` to remove it                            |
+| `action`       | The button at the end of the header and in the mobile menu                                         |
+| `resumePdf`    | A PDF in `public/` offered on the resume page; leave empty to hide the button                      |
+| `socials`      | The links in the footer; LinkedIn, Dribbble, Behance, Instagram, GitHub, and X get their own icons |
 
-`navigation` in the same file is the header and mobile menu, and `legalLinks` is the footer's Legal column.
+`navigation` in the same file is the header and mobile menu, and `legalLinks` is the list of links in the footer's bottom bar.
 
 The logo mark is [src/components/ui/Logomark.astro](./src/components/ui/Logomark.astro), an inline SVG used in the header, mobile menu, and footer. Replace its contents with your own mark. The favicon is [public/favicon.svg](./public/favicon.svg).
 
@@ -43,7 +42,7 @@ The homepage is assembled in [src/pages/index.astro](./src/pages/index.astro) fr
 
 The hero headline is `greeting`, `title`, then `highlight`, which is set in the serif italic. `work.limit` sets how many case studies appear; projects with `featured: true` come first. Service icons are file names from [src/icons/lucide](./src/icons/lucide). Remove a component from `index.astro` to drop its section.
 
-The closing panel appears above the footer on every page except the legal pages and the 404. Pass `closing={false}` to `BaseLayout` to hide it on any other page.
+The closing panel appears above the footer on every page except the legal page and the 404. Pass `closing={false}` to `BaseLayout` to hide it on any other page.
 
 ## Case Studies
 
@@ -137,33 +136,13 @@ The About page copy lives in [src/config/about.ts](./src/config/about.ts): the h
 
 The Resume page reads [src/config/resume.ts](./src/config/resume.ts): the snapshot, experience, capabilities, education, and tools. Tool logos are SVG files in [src/assets/logos](./src/assets/logos); set `dark: true` for a logo that needs a dark tile. To offer a PDF, put it in `public/` and set `siteConfig.resumePdf` to its path, for example `/maria-resume.pdf`.
 
-## Legal Pages
+## Legal Page
 
-Privacy, Terms, and Cookie Policy are MDX pages in [src/pages](./src/pages) that share [src/layouts/LegalLayout.astro](./src/layouts/LegalLayout.astro). Edit the text directly, and set `updated` in the frontmatter whenever you change one. They are marked `noindex` and left out of the sitemap.
+A single French page, "Mentions légales et confidentialité", lives in [src/pages/mentions-legales.mdx](./src/pages/mentions-legales.mdx) and uses [src/layouts/LegalLayout.astro](./src/layouts/LegalLayout.astro). Edit the text directly, and set `updated` in the frontmatter whenever you change it. It is marked `noindex` and left out of the sitemap.
+
+The site sets no cookies and loads no analytics, so there is no consent banner. The only browser storage is the color theme, saved in `localStorage` under `maria-theme`. If you add an analytics or marketing tool later, describe it on the legal page and ask for consent before loading it.
 
 The bundled text is a starting point, not legal advice. Have it reviewed for your situation.
-
-## Cookie Consent
-
-The banner and preferences dialog live in [src/components/chrome/CookieConsent.astro](./src/components/chrome/CookieConsent.astro). Choices are saved in `localStorage` under `maria-cookie-consent`; the color theme is saved under `maria-theme`. Analytics and marketing are off until a visitor allows them.
-
-Load optional scripts only after checking consent:
-
-```html
-<script>
-  if (window.mariaCookieConsent?.canUse('analytics')) {
-    // load analytics
-  }
-
-  window.addEventListener('maria:cookieConsentChanged', (event) => {
-    if (event.detail.analytics) {
-      // load analytics
-    }
-  });
-</script>
-```
-
-`window.mariaCookieConsent` also has `getConsent()`, `hasConsent()`, and `openPreferences()`. Any element with a `data-cookie-preferences` attribute opens the dialog, like the footer button. When you connect a real tool, describe it on the Cookie Policy and Privacy pages. If you do not use any optional tools, set `cookieConsent.enabled` to `false`.
 
 ## Theme Tokens
 

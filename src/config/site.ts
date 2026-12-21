@@ -37,11 +37,6 @@ export const siteConfig = {
   /** Un PDF dans `public/`, proposé sur la page CV. Laisser vide pour masquer le bouton. */
   resumePdf: '',
 
-  /** The banner and preferences dialog. Set `enabled: false` to remove both. */
-  cookieConsent: {
-    enabled: true,
-  },
-
   socials: [{ label: 'LinkedIn', href: 'https://www.linkedin.com/' }] satisfies NavLink[],
 };
 
@@ -51,8 +46,4 @@ export const navigation: NavLink[] = [
   { label: 'CV', href: '/resume/' },
 ];
 
-export const legalLinks: NavLink[] = [
-  { label: 'Confidentialité', href: '/privacy/' },
-  { label: 'Conditions', href: '/terms/' },
-  { label: 'Cookies', href: '/cookies/' },
-];
+export const legalLinks: NavLink[] = [{ label: 'Mentions légales', href: '/mentions-legales/' }];

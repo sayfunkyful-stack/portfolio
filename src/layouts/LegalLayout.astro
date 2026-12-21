@@ -6,7 +6,7 @@ interface Props {
   frontmatter: {
     title: string;
     description: string;
-    /** Shown as "Last updated", in `YYYY-MM-DD`. */
+    /** Affichée comme « Dernière mise à jour », au format `YYYY-MM-DD`. */
     updated: string;
   };
 }
@@ -16,30 +16,24 @@ const updatedDate = new Date(`${updated}T00:00:00Z`);
 ---
 
 <BaseLayout title={title} description={description} noindex closing={false}>
-  <header class="shell pt-16 sm:pt-24">
-    <p class="rise eyebrow">Legal</p>
-    <h1 class="rise mt-6 text-headline" style="--rise-step: 1">
+  <header class="shell pt-sp-4xl">
+    <p class="rise eyebrow">Informations légales</p>
+    <h1 class="rise mt-6 max-w-180 text-headline" style="--rise-step: 1">
       {title}
     </h1>
-    <p class="rise mt-6 max-w-2xl text-lead text-body" style="--rise-step: 2">
+    <p class="rise mt-6 max-w-2xl text-lg text-text-muted" style="--rise-step: 2">
       {description}
     </p>
-    <p class="rise mt-4 text-sm text-muted" style="--rise-step: 2">
-      Last updated{' '}
+    <p class="rise mt-4 text-sm text-text-muted" style="--rise-step: 2">
+      Dernière mise à jour :{' '}
       <time datetime={updated}>
         {updatedDate.toLocaleDateString(siteConfig.dateLocale, { dateStyle: 'long', timeZone: 'UTC' })}
       </time>
     </p>
   </header>
-  <div class="shell mt-14 sm:mt-20">
-    <div class="prose border-t border-line pt-10">
+  <div class="shell pt-sp-3xl">
+    <div class="prose border-t border-border-default pt-10">
       <slot />
     </div>
   </div>
 </BaseLayout>
-
-<style>
-  .prose :global(h2:first-child) {
-    margin-top: 0;
-  }
-</style>
