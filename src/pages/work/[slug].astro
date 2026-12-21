@@ -22,21 +22,22 @@ interface Props {
 }
 
 const { project, next } = Astro.props;
-const { title, client, summary, year, role, services, duration, team, cover, coverAlt, tint, url } = project.data;
+const { title, client, summary, year, period, role, team, deliverables, services, cover, coverAlt, tint, url } =
+  project.data;
 const { Content } = await render(project);
 const share = await getImage({ src: cover, width: 1200, height: 630, fit: 'cover', position: 'top', format: 'png' });
 
 const meta = [
   { label: 'Client', value: client },
-  { label: 'Year', value: String(year) },
-  { label: 'Role', value: role },
-  duration && { label: 'Duration', value: duration },
-  team && { label: 'Team', value: team },
+  { label: 'Période', value: period ?? String(year) },
+  { label: 'Rôle', value: role },
+  team && { label: 'Équipe', value: team },
+  deliverables && { label: 'Livrables', value: deliverables },
 ].filter((item): item is { label: string; value: string } => Boolean(item));
 ---
 
 <BaseLayout
-  title={`${client} case study`}
+  title={`Étude de cas ${client}`}
   description={summary}
   image={cover}
   imageAlt={coverAlt}
@@ -44,48 +45,51 @@ const meta = [
   structuredData={caseStudySchema(project, share.src)}
 >
   <article style={tint ? `--tint: ${tint}` : undefined}>
-    <header class="shell pt-12 sm:pt-16">
-      <nav aria-label="Breadcrumb" class="rise">
-        <ol class="flex items-center gap-2 text-sm text-muted">
+    <header class="shell pt-sp-3xl">
+      <nav aria-label="Fil d'Ariane" class="rise">
+        <ol class="flex items-center gap-2 text-sm text-text-muted">
           <li>
-            <a class="hover:text-ink" href="/work/">
-              Work
+            <a class="transition-colors hover:text-text-default" href="/work/">
+              Projets
             </a>
           </li>
           <li aria-hidden="true">/</li>
           <li>
-            <span aria-current="page" class="text-ink">
+            <span aria-current="page" class="text-text-default">
               {client}
             </span>
           </li>
         </ol>
       </nav>
-      <h1 class="rise mt-8 max-w-[22ch] text-headline" style="--rise-step: 1">
+      <h1 class="rise mt-8 max-w-195 text-headline" style="--rise-step: 1">
         {title}
       </h1>
-      <p class="rise mt-6 max-w-2xl text-lead text-body" style="--rise-step: 2">
+      <p class="rise mt-6 max-w-2xl text-lg text-text-muted" style="--rise-step: 2">
         {summary}
       </p>
 
-      <div class="rise mt-12 grid gap-8 border-t border-line pt-8 lg:grid-cols-[1fr_auto]" style="--rise-step: 3">
-        <dl class="grid grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-3 lg:flex lg:gap-14">
+      <div
+        class="rise mt-12 flex flex-wrap items-start justify-between gap-8 border-t border-border-default pt-8"
+        style="--rise-step: 3"
+      >
+        <dl class="flex flex-wrap gap-x-14 gap-y-6">
           {meta.map((item) => (
-            <div>
-              <dt class="text-sm text-muted">{item.label}</dt>
-              <dd class="mt-1 font-medium">{item.value}</dd>
+            <div class="flex flex-col gap-1">
+              <dt class="text-sm text-text-muted">{item.label}</dt>
+              <dd class="font-medium text-text-default">{item.value}</dd>
             </div>
           ))}
         </dl>
         {url && (
-          <a class="btn btn-ghost btn-sm self-start" href={url} rel="noopener">
-            Visit {client}
+          <a class="btn btn-ghost btn-sm" href={url} rel="noopener">
+            Voir le site
             <Icon name="arrow-up-right" class="icon-nudge-diagonal size-4" />
           </a>
         )}
       </div>
 
       {services.length > 0 && (
-        <ul class="mt-6 flex flex-wrap gap-1.5" aria-label="Services">
+        <ul class="mt-6 flex flex-wrap gap-1.5" aria-label="Prestations">
           {services.map((service) => (
             <li class="chip">{service}</li>
           ))}
@@ -93,8 +97,8 @@ const meta = [
       )}
     </header>
 
-    <div class="shell mt-12 sm:mt-16">
-      <div class="tint-panel overflow-hidden rounded-card p-[4%] sm:p-[6%]">
+    <div class="shell pt-sp-2xl">
+      <div class="tint-panel overflow-hidden rounded-3xl p-[4%] sm:p-[6%]">
         <Image
           src={cover}
           alt={coverAlt}
@@ -108,8 +112,8 @@ const meta = [
       </div>
     </div>
 
-    <div class="shell mt-16 sm:mt-24">
-      <div class="prose case-prose">
+    <div class="shell pt-sp-4xl">
+      <div class="prose">
         <Content components={mdxComponents} />
       </div>
     </div>
@@ -117,19 +121,3 @@ const meta = [
 
   {next.id !== project.id && <NextProject project={next} />}
 </BaseLayout>
-
-<style>
-  .case-prose > :global(*) {
-    margin-inline: auto;
-  }
-
-  .case-prose > :global(*:first-child) {
-    margin-top: 0;
-  }
-
-  .case-prose > :global(p:first-of-type) {
-    color: var(--ink);
-    font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.45rem);
-    line-height: 1.55;
-  }
-</style>

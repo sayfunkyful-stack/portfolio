@@ -13,7 +13,11 @@ const work = defineCollection({
       role: z.string(),
       services: z.array(z.string()).default([]),
       duration: z.string().optional(),
+      /** Période affichée dans le bloc d'infos, par exemple « Février – mai 2026 ». Sans valeur : l'année. */
+      period: z.string().optional(),
       team: z.string().optional(),
+      /** Livrables affichés dans le bloc d'infos. */
+      deliverables: z.string().optional(),
       cover: image(),
       coverAlt: z.string(),
       /** Teinte du fond des visuels. Sans valeur : background-elevated. */

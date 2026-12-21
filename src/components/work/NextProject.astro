@@ -11,24 +11,22 @@ const { project } = Astro.props;
 const { client, title, cover, tint } = project.data;
 ---
 
-<aside class="shell mt-24 sm:mt-32" aria-labelledby="next-project">
-  <div class="next-card relative grid overflow-hidden rounded-card border border-line bg-surface md:grid-cols-2">
-    <div class="flex flex-col justify-between gap-10 p-7 sm:p-10">
+<aside class="shell pt-sp-5xl" aria-labelledby="next-project">
+  <div class="next-card relative grid overflow-hidden rounded-3xl border border-border-default bg-background-surface md:grid-cols-2">
+    <div class="flex flex-col items-start p-7 sm:p-10">
       <p id="next-project" class="eyebrow">
-        Next case study
+        Projet suivant
       </p>
-      <div>
-        <p class="font-medium text-muted">{client}</p>
-        <p class="mt-2 text-title">
-          <a href={projectHref(project)} class="after:absolute after:inset-0 focus-visible:outline-none">
-            {title}
-          </a>
-        </p>
-        <span class="btn btn-primary btn-sm mt-8" aria-hidden="true">
-          Read case study
-          <Icon name="arrow-right" class="icon-nudge size-4" />
-        </span>
-      </div>
+      <p class="mt-10 font-medium text-text-muted">{client}</p>
+      <p class="mt-2 text-xl font-medium text-text-default">
+        <a href={projectHref(project)} class="after:absolute after:inset-0 focus-visible:outline-none">
+          {title}
+        </a>
+      </p>
+      <span class="btn btn-primary btn-sm mt-10" aria-hidden="true">
+        Voir le projet
+        <Icon name="arrow-right" class="icon-nudge size-4" />
+      </span>
     </div>
     <div class="tint-panel relative min-h-64 overflow-hidden" style={tint ? `--tint: ${tint}` : undefined}>
       <Image
@@ -45,7 +43,7 @@ const { client, title, cover, tint } = project.data;
 
 <style>
   .next-card:has(a:focus-visible) {
-    outline: 2px solid var(--ink);
+    outline: 2px solid var(--color-border-focus);
     outline-offset: 6px;
   }
 
