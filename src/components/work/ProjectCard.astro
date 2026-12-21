@@ -34,7 +34,9 @@ const { title, client, year, role, services, cover, coverAlt, tint } = project.d
   </div>
   <div class="mt-5 flex items-center justify-between gap-4 text-sm text-text-muted">
     <span class="font-medium text-text-default">{client}</span>
-    <span>{role} · {year}</span>
+    <span>
+      {role} · {year}
+    </span>
   </div>
   <Heading class="mt-2 text-2xl font-medium text-text-default">
     <a href={projectHref(project)} class="after:absolute after:inset-0 focus-visible:outline-none">

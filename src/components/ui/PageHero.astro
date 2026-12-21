@@ -10,9 +10,9 @@ interface Props {
 const { eyebrow, title, highlight, text } = Astro.props;
 ---
 
-<header class="shell pt-16 sm:pt-24">
+<header class="shell pt-sp-4xl">
   {eyebrow && <p class="rise eyebrow">{eyebrow}</p>}
-  <h1 class="rise mt-6 max-w-[20ch] text-headline" style="--rise-step: 1">
+  <h1 class="rise mt-6 max-w-180 text-headline" style="--rise-step: 1">
     {title}
     {highlight && ' '}
     {highlight && <span class="serif">{highlight}</span>}
