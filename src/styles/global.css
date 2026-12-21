@@ -380,6 +380,17 @@
   --spacing-sp-5xl: var(--sp-5xl);
   --spacing-sp-6xl: var(--sp-6xl);
 
+  /* Styles de titre : titre hero, titre de page et CTA, titre de section et chiffres. */
+  --text-display: var(--fs-8xl);
+  --text-display--line-height: var(--lh-8xl);
+  --text-display--font-weight: 400;
+  --text-headline: var(--fs-6xl);
+  --text-headline--line-height: var(--lh-6xl);
+  --text-headline--font-weight: 400;
+  --text-section: var(--fs-5xl);
+  --text-section--line-height: var(--lh-5xl);
+  --text-section--font-weight: 400;
+
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* @deprecated — alias Maria, retirés à l'étape 2 (composants). */
@@ -400,12 +411,6 @@
   --color-night-ink: var(--night-ink);
   --color-night-muted: var(--night-muted);
 
-  --text-display: var(--fs-8xl);
-  --text-display--line-height: var(--lh-8xl);
-  --text-headline: var(--fs-6xl);
-  --text-headline--line-height: var(--lh-6xl);
-  --text-section: var(--fs-5xl);
-  --text-section--line-height: var(--lh-5xl);
   --text-title: var(--fs-2xl);
   --text-title--line-height: var(--lh-2xl);
   --text-lead: var(--fs-lg);
