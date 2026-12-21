@@ -385,12 +385,15 @@
   --text-display: var(--fs-8xl);
   --text-display--line-height: var(--lh-8xl);
   --text-display--font-weight: 400;
+  --text-display--letter-spacing: var(--tracking-tight);
   --text-headline: var(--fs-6xl);
   --text-headline--line-height: var(--lh-6xl);
   --text-headline--font-weight: 400;
+  --text-headline--letter-spacing: var(--tracking-tight);
   --text-section: var(--fs-5xl);
   --text-section--line-height: var(--lh-5xl);
   --text-section--font-weight: 400;
+  --text-section--letter-spacing: var(--tracking-tight);
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
