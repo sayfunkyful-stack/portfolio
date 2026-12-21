@@ -1,3 +1,5 @@
+> **Règle absolue :** Ne jamais ajouter de projet, de page, de section ou de contenu qui n'a pas été demandé explicitement par Robin. Robin décide seul quand un projet est intégré.
+
 # Portfolio Robin Schweizer : brief projet
 
 Site portfolio de Robin Schweizer, designer UI/UX basé à Lausanne.
