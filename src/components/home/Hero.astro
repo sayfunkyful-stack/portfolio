@@ -8,7 +8,7 @@ import { siteConfig } from '@/config/site';
 
 <section class="shell pt-14 pb-20 sm:pt-20 sm:pb-28 lg:pt-24" aria-labelledby="hero-title">
   {siteConfig.availability.enabled && (
-    <p class="rise inline-flex items-center gap-3 rounded-full border border-line bg-surface py-1.5 pr-4 pl-1.5 text-sm text-body shadow-[0_1px_2px_rgb(18_18_17/0.04)]">
+    <p class="rise inline-flex items-center gap-3 rounded-full border border-line bg-surface py-1.5 pr-4 pl-1.5 text-sm text-body">
       <Image
         src={portrait}
         alt=""
@@ -60,7 +60,8 @@ import { siteConfig } from '@/config/site';
     width: 0.5rem;
     height: 0.5rem;
     border-radius: 999px;
-    background: #22a55b;
+    background: var(--color-primary-base);
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-text-default) 18%, transparent);
   }
 
   @media (prefers-reduced-motion: no-preference) {

@@ -25,7 +25,7 @@ const categories = [
     <Icon name="cookie" class="size-4.5" />
     Cookies, briefly
   </h2>
-  <p class="mt-2 text-[0.95rem] text-body">
+  <p class="mt-2 text-sm text-body">
     This site remembers your theme and this choice. Analytics and marketing stay off unless you allow them.{' '}
     <a class="link" href="/cookies/">
       Cookie policy
@@ -45,7 +45,7 @@ const categories = [
 </section>
 
 <dialog
-  class="cookie-dialog m-auto w-[min(32rem,calc(100%-1.5rem))] rounded-card border border-line bg-surface p-0 text-ink shadow-(--shadow-card) backdrop:bg-black/40 backdrop:backdrop-blur-sm"
+  class="cookie-dialog m-auto w-[min(32rem,calc(100%-1.5rem))] rounded-card border border-line bg-surface p-0 text-ink shadow-(--shadow-card) backdrop:bg-text-on-primary/40 backdrop:backdrop-blur-sm"
   aria-labelledby="cookie-dialog-title"
   data-cookie-dialog
 >
@@ -55,7 +55,7 @@ const categories = [
         <h2 id="cookie-dialog-title" class="text-title">
           Cookie preferences
         </h2>
-        <p class="mt-1.5 text-[0.95rem] text-muted">Choices are saved in this browser only.</p>
+        <p class="mt-1.5 text-sm text-muted">Choices are saved in this browser only.</p>
       </div>
       <button
         type="submit"
@@ -73,7 +73,7 @@ const categories = [
           <h3 class="font-semibold">Essential</h3>
           <span class="chip">Always on</span>
         </div>
-        <p class="mt-1.5 text-[0.95rem] text-muted">Remembers your color theme and these preferences.</p>
+        <p class="mt-1.5 text-sm text-muted">Remembers your color theme and these preferences.</p>
       </li>
       {categories.map((category) => (
         <li class="rounded-panel border border-line p-4">
@@ -90,7 +90,7 @@ const categories = [
               aria-describedby={`consent-${category.name}-text`}
             />
           </div>
-          <p id={`consent-${category.name}-text`} class="mt-1.5 text-[0.95rem] text-muted">
+          <p id={`consent-${category.name}-text`} class="mt-1.5 text-sm text-muted">
             {category.text}
           </p>
         </li>
@@ -198,7 +198,7 @@ const categories = [
     width: 2.75rem;
     height: 1.6rem;
     border-radius: 999px;
-    background: var(--line-strong);
+    background: var(--color-border-strong);
     cursor: pointer;
     transition: background-color 160ms ease;
   }
@@ -211,18 +211,23 @@ const categories = [
     width: 1.2rem;
     height: 1.2rem;
     border-radius: 999px;
-    background: #fff;
-    box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+    background: var(--color-background-surface);
+    box-shadow: 0 1px 3px color-mix(in oklab, var(--color-text-on-primary) 25%, transparent);
     transition: translate 200ms var(--ease-out-expo);
   }
 
+  /* En sombre, pastille claire pour rester visible sur la piste grise. */
+  :global(.dark) .switch::after {
+    background: var(--color-text-default);
+  }
+
   .switch:checked {
-    background: var(--ink);
+    background: var(--color-text-default);
   }
 
   .switch:checked::after {
     translate: 1.15rem 0;
-    background: var(--canvas);
+    background: var(--color-background-page);
   }
 
   @media (prefers-reduced-motion: no-preference) {

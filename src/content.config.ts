@@ -16,10 +16,11 @@ const work = defineCollection({
       team: z.string().optional(),
       cover: image(),
       coverAlt: z.string(),
+      /** Teinte du fond des visuels. Sans valeur : background-elevated. */
       tint: z
         .string()
         .regex(/^#[0-9a-fA-F]{6}$/)
-        .default('#e9e9e3'),
+        .optional(),
       order: z.number().default(100),
       featured: z.boolean().default(false),
       draft: z.boolean().default(false),

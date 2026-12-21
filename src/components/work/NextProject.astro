@@ -30,7 +30,7 @@ const { client, title, cover, tint } = project.data;
         </span>
       </div>
     </div>
-    <div class="tint-panel relative min-h-64 overflow-hidden" style={`--tint: ${tint}`}>
+    <div class="tint-panel relative min-h-64 overflow-hidden" style={tint ? `--tint: ${tint}` : undefined}>
       <Image
         src={cover}
         alt=""

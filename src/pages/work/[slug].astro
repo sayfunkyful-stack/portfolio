@@ -43,7 +43,7 @@ const meta = [
   type="article"
   structuredData={caseStudySchema(project, share.src)}
 >
-  <article style={`--tint: ${tint}`}>
+  <article style={tint ? `--tint: ${tint}` : undefined}>
     <header class="shell pt-12 sm:pt-16">
       <nav aria-label="Breadcrumb" class="rise">
         <ol class="flex items-center gap-2 text-sm text-muted">
