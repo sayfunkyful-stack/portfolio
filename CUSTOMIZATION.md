@@ -192,7 +192,7 @@ Shared pieces such as `.btn`, `.eyebrow`, `.serif`, `.chip`, and the case study 
 
 ## Light and Dark Mode
 
-Maria follows the visitor's system setting until they press the theme toggle; their choice is then remembered. The script in [src/layouts/BaseLayout.astro](./src/layouts/BaseLayout.astro) applies the mode before the first paint, so there is no flash.
+The site starts in dark mode until the visitor presses the theme toggle; their choice is then remembered. The script in [src/layouts/BaseLayout.astro](./src/layouts/BaseLayout.astro) applies the mode before the first paint, so there is no flash.
 
 Dark mode is the `dark` class on `<html>`. Use the `dark:` variant in markup, or `.dark` in CSS.
 

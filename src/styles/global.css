@@ -136,11 +136,253 @@
     U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
+/*
+ * Design tokens — Robin Schweizer (Figma « Site-Portfolio », collections de variables).
+ * Breakpoints : Tailwind par défaut (sm 40rem, md 48rem, lg 64rem, xl 80rem, 2xl 96rem).
+ */
+
+/* Couleurs sémantiques. Valeurs Light ici, Dark dans :root.dark. */
+@theme static {
+  --color-background-page: #f5f5f4;
+  --color-background-surface: #fafaf9;
+  --color-background-elevated: #e7e5e4;
+
+  --color-text-default: #100b00;
+  --color-text-muted: #57534e;
+  --color-text-subtle: #a8a29e;
+  --color-text-inverse: #f5f5f4;
+  --color-text-on-primary: #100b00;
+
+  --color-border-default: #e7e5e4;
+  --color-border-strong: #a8a29e;
+  --color-border-focus: #100b00;
+
+  --color-primary-base: #fffa72;
+  --color-primary-dark: #fff83d;
+  --color-primary-light: #fffcb2;
+  --color-primary-subtle: #fffeeb;
+
+  --color-functional-success: #22c55e;
+  --color-functional-warning: #f59e0b;
+  --color-functional-error: #ef4444;
+  --color-functional-info: #3b82f6;
+}
+
+:root.dark {
+  --color-background-page: #100b00;
+  --color-background-surface: #1c1917;
+  --color-background-elevated: #292524;
+
+  --color-text-default: #f5f5f4;
+  --color-text-muted: #a8a29e;
+  --color-text-subtle: #57534e;
+  --color-text-inverse: #100b00;
+
+  --color-border-default: #292524;
+  --color-border-strong: #57534e;
+  --color-border-focus: #fffa72;
+
+  --color-primary-dark: #fffcb2;
+  --color-primary-light: #8f8b19;
+  --color-primary-subtle: #28270b;
+}
+
+/* Valeurs responsives : base 375, puis redéfinies à chaque breakpoint. */
+:root {
+  /* Tailles de texte */
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.125rem;
+  --fs-2xl: 1.25rem;
+  --fs-3xl: 1.5rem;
+  --fs-4xl: 1.875rem;
+  --fs-5xl: 2.25rem;
+  --fs-6xl: 2.25rem;
+  --fs-7xl: 3rem;
+  --fs-8xl: 3rem;
+  --fs-9xl: 3.75rem;
+
+  /* Interlignages (5xl à 9xl égaux à la taille) */
+  --lh-xs: 1rem;
+  --lh-sm: 1.25rem;
+  --lh-base: 1.5rem;
+  --lh-lg: 1.75rem;
+  --lh-xl: 1.75rem;
+  --lh-2xl: 1.75rem;
+  --lh-3xl: 2rem;
+  --lh-4xl: 2.25rem;
+  --lh-5xl: var(--fs-5xl);
+  --lh-6xl: var(--fs-6xl);
+  --lh-7xl: var(--fs-7xl);
+  --lh-8xl: var(--fs-8xl);
+  --lh-9xl: var(--fs-9xl);
+
+  /* Espacements sémantiques (Figma spacing/<nom> → sp-<nom>) */
+  --sp-lg: 1rem;
+  --sp-xl: 1.5rem;
+  --sp-2xl: 2rem;
+  --sp-3xl: 2.5rem;
+  --sp-4xl: 3rem;
+  --sp-5xl: 4rem;
+  --sp-6xl: 5rem;
+
+  /* Grille */
+  --grid-margin: 1rem;
+  --grid-gutter: 1rem;
+}
+
+/* sm 640 */
+@media (width >= 40rem) {
+  :root {
+    --fs-xl: 1.25rem;
+    --fs-2xl: 1.5rem;
+    --fs-3xl: 1.875rem;
+    --fs-6xl: 3rem;
+    --fs-8xl: 3.75rem;
+    --fs-9xl: 4.5rem;
+
+    --lh-2xl: 2rem;
+    --lh-3xl: 2.25rem;
+
+    --sp-lg: 1.25rem;
+    --sp-3xl: 3rem;
+    --sp-4xl: 3.5rem;
+    --sp-5xl: 5rem;
+    --sp-6xl: 6rem;
+
+    --grid-margin: 1.5rem;
+  }
+}
+
+/* md 768 */
+@media (width >= 48rem) {
+  :root {
+    --fs-4xl: 2.25rem;
+    --fs-5xl: 3rem;
+    --fs-7xl: 3.75rem;
+    --fs-8xl: 4.5rem;
+    --fs-9xl: 6rem;
+
+    --lh-4xl: 2.5rem;
+
+    --sp-lg: 1.5rem;
+    --sp-xl: 2rem;
+    --sp-2xl: 2.5rem;
+    --sp-4xl: 4rem;
+    --sp-5xl: 6rem;
+    --sp-6xl: 7rem;
+
+    --grid-gutter: 1.5rem;
+  }
+}
+
+/* lg 1024 */
+@media (width >= 64rem) {
+  :root {
+    --fs-6xl: 3.75rem;
+    --fs-7xl: 4.5rem;
+    --fs-8xl: 6rem;
+    --fs-9xl: 8rem;
+
+    --sp-2xl: 3rem;
+    --sp-3xl: 4rem;
+    --sp-4xl: 5rem;
+    --sp-6xl: 8rem;
+
+    --grid-margin: 2.5rem;
+  }
+}
+
+/* xl 1280 */
+@media (width >= 80rem) {
+  :root {
+    --sp-5xl: 7rem;
+    --sp-6xl: 9rem;
+  }
+}
+
+/* 2xl 1536 */
+@media (width >= 96rem) {
+  :root {
+    --fs-5xl: 3.75rem;
+    --fs-6xl: 4.5rem;
+    --fs-7xl: 6rem;
+    --fs-8xl: 8rem;
+
+    --sp-4xl: 6rem;
+    --sp-5xl: 8rem;
+    --sp-6xl: 10rem;
+
+    --grid-margin: 4rem;
+    --grid-gutter: 2rem;
+  }
+}
+
 @theme {
   --font-sans: 'Poppins', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-serif: 'Fraunces', ui-serif, Georgia, 'Times New Roman', serif;
+  /* Mono système pour l'instant ; JetBrains Mono à ajouter si les études de cas affichent du code. */
   --font-mono: ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace;
 
+  --text-xs: var(--fs-xs);
+  --text-xs--line-height: var(--lh-xs);
+  --text-sm: var(--fs-sm);
+  --text-sm--line-height: var(--lh-sm);
+  --text-base: var(--fs-base);
+  --text-base--line-height: var(--lh-base);
+  --text-lg: var(--fs-lg);
+  --text-lg--line-height: var(--lh-lg);
+  --text-xl: var(--fs-xl);
+  --text-xl--line-height: var(--lh-xl);
+  --text-2xl: var(--fs-2xl);
+  --text-2xl--line-height: var(--lh-2xl);
+  --text-3xl: var(--fs-3xl);
+  --text-3xl--line-height: var(--lh-3xl);
+  --text-4xl: var(--fs-4xl);
+  --text-4xl--line-height: var(--lh-4xl);
+  --text-5xl: var(--fs-5xl);
+  --text-5xl--line-height: var(--lh-5xl);
+  --text-6xl: var(--fs-6xl);
+  --text-6xl--line-height: var(--lh-6xl);
+  --text-7xl: var(--fs-7xl);
+  --text-7xl--line-height: var(--lh-7xl);
+  --text-8xl: var(--fs-8xl);
+  --text-8xl--line-height: var(--lh-8xl);
+  --text-9xl: var(--fs-9xl);
+  --text-9xl--line-height: var(--lh-9xl);
+
+  --leading-xs: var(--lh-xs);
+  --leading-sm: var(--lh-sm);
+  --leading-base: var(--lh-base);
+  --leading-lg: var(--lh-lg);
+  --leading-xl: var(--lh-xl);
+  --leading-2xl: var(--lh-2xl);
+  --leading-3xl: var(--lh-3xl);
+  --leading-4xl: var(--lh-4xl);
+  --leading-5xl: var(--lh-5xl);
+  --leading-6xl: var(--lh-6xl);
+  --leading-7xl: var(--lh-7xl);
+  --leading-8xl: var(--lh-8xl);
+  --leading-9xl: var(--lh-9xl);
+
+  --tracking-tight: -0.05rem;
+  --tracking-wide: 0.025rem;
+  --tracking-widest: 0.1rem;
+
+  /* Préfixe sp- : évite que --spacing-xl écrase max-w-xl, etc. */
+  --spacing-sp-lg: var(--sp-lg);
+  --spacing-sp-xl: var(--sp-xl);
+  --spacing-sp-2xl: var(--sp-2xl);
+  --spacing-sp-3xl: var(--sp-3xl);
+  --spacing-sp-4xl: var(--sp-4xl);
+  --spacing-sp-5xl: var(--sp-5xl);
+  --spacing-sp-6xl: var(--sp-6xl);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* @deprecated — alias Maria, retirés à l'étape 2 (composants). */
   --color-canvas: var(--canvas);
   --color-surface: var(--surface);
   --color-sunken: var(--sunken);
@@ -158,64 +400,49 @@
   --color-night-ink: var(--night-ink);
   --color-night-muted: var(--night-muted);
 
-  --text-display: clamp(2.75rem, 1.4rem + 5.2vw, 6rem);
-  --text-display--line-height: 0.98;
-  --text-display--letter-spacing: -0.045em;
-  --text-headline: clamp(2.25rem, 1.4rem + 3.2vw, 4.25rem);
-  --text-headline--line-height: 1.02;
-  --text-headline--letter-spacing: -0.04em;
-  --text-section: clamp(1.9rem, 1.35rem + 2vw, 3rem);
-  --text-section--line-height: 1.06;
-  --text-section--letter-spacing: -0.035em;
-  --text-title: clamp(1.3rem, 1.15rem + 0.55vw, 1.65rem);
-  --text-title--line-height: 1.2;
-  --text-title--letter-spacing: -0.025em;
-  --text-lead: clamp(1.1rem, 1.02rem + 0.35vw, 1.3rem);
-  --text-lead--line-height: 1.55;
+  --text-display: var(--fs-8xl);
+  --text-display--line-height: var(--lh-8xl);
+  --text-headline: var(--fs-6xl);
+  --text-headline--line-height: var(--lh-6xl);
+  --text-section: var(--fs-5xl);
+  --text-section--line-height: var(--lh-5xl);
+  --text-title: var(--fs-2xl);
+  --text-title--line-height: var(--lh-2xl);
+  --text-lead: var(--fs-lg);
+  --text-lead--line-height: var(--lh-lg);
 
-  --radius-card: 1.5rem;
-  --radius-panel: 1rem;
-
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --radius-card: var(--radius-3xl);
+  --radius-panel: var(--radius-2xl);
 }
 
 :root {
-  --canvas: #fafaf7;
-  --surface: #ffffff;
-  --sunken: #f2f2ed;
-  --line: #e6e5df;
-  --line-strong: #d3d2ca;
-  --ink: #121211;
-  --body: #3b3b38;
-  --muted: #6a6964;
-  --accent: #d4f84a;
-  --accent-strong: #c3ec2c;
-  --on-accent: #121211;
-  --inverse: #121211;
-  --on-inverse: #fafaf7;
-  --night: #121211;
-  --night-ink: #f4f3ee;
-  --night-muted: #a9a8a1;
-  --shadow-card: 0 1px 2px rgb(18 18 17 / 0.05), 0 12px 32px -12px rgb(18 18 17 / 0.16);
-  --shadow-shot: 0 2px 6px rgb(18 18 17 / 0.06), 0 30px 60px -24px rgb(18 18 17 / 0.3);
+  /* @deprecated — alias Maria, retirés à l'étape 2 (composants). */
+  --canvas: var(--color-background-page);
+  --surface: var(--color-background-surface);
+  --sunken: var(--color-background-elevated);
+  --line: var(--color-border-default);
+  --line-strong: var(--color-border-strong);
+  --ink: var(--color-text-default);
+  --body: var(--color-text-muted);
+  --muted: var(--color-text-muted);
+  --accent: var(--color-primary-base);
+  --accent-strong: var(--color-primary-dark);
+  --on-accent: var(--color-text-on-primary);
+  --inverse: var(--color-text-default);
+  --on-inverse: var(--color-text-inverse);
+  --night: var(--color-background-surface);
+  --night-ink: var(--color-text-default);
+  --night-muted: var(--color-text-muted);
+  --gutter: var(--grid-margin);
+
+  --shadow-card: 0 1px 2px rgb(16 11 0 / 0.05), 0 12px 32px -12px rgb(16 11 0 / 0.16);
+  --shadow-shot: 0 2px 6px rgb(16 11 0 / 0.06), 0 30px 60px -24px rgb(16 11 0 / 0.3);
   --header-h: 4.5rem;
-  --gutter: clamp(1rem, 0.4rem + 2.6vw, 2.5rem);
   --measure: 80rem;
   color-scheme: light;
 }
 
 :root.dark {
-  --canvas: #0d0d0c;
-  --surface: #161615;
-  --sunken: #1c1c1a;
-  --line: #2a2a27;
-  --line-strong: #3a3a36;
-  --ink: #f4f3ee;
-  --body: #cfcec7;
-  --muted: #9d9c95;
-  --inverse: #f4f3ee;
-  --on-inverse: #121211;
-  --night: #171716;
   --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -12px rgb(0 0 0 / 0.6);
   --shadow-shot: 0 2px 6px rgb(0 0 0 / 0.3), 0 30px 60px -24px rgb(0 0 0 / 0.7);
   color-scheme: dark;
@@ -234,11 +461,11 @@
   }
 
   body {
-    background: var(--canvas);
-    color: var(--ink);
+    background: var(--color-background-page);
+    color: var(--color-text-default);
     font-family: var(--font-sans);
-    font-size: 1.0625rem;
-    line-height: 1.6;
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -257,12 +484,12 @@
   }
 
   ::selection {
-    background: var(--accent);
-    color: var(--on-accent);
+    background: var(--color-primary-base);
+    color: var(--color-text-on-primary);
   }
 
   :focus-visible {
-    outline: 2px solid var(--ink);
+    outline: 2px solid var(--color-border-focus);
     outline-offset: 3px;
     border-radius: 0.25rem;
   }

@@ -24,7 +24,7 @@ Maria is a free Astro theme for UX designers, product designers, and anyone whos
 - A closing "Let's talk" panel above the footer on every page, with a direct email button
 - Privacy, Terms, and Cookie Policy pages written in MDX, and a designed 404 page
 - A cookie consent banner and preferences dialog with analytics and marketing categories, a small client API, and a change event
-- Light and dark modes that follow the system until a visitor picks one, applied before first paint
+- Light and dark modes, dark by default until a visitor picks one, applied before first paint
 - A sticky header, a full-screen mobile menu built on the native dialog element, and a skip link
 - Entrance and scroll-reveal motion in CSS only, switched off for reduced-motion users
 - Responsive, optimized images through Astro's image pipeline, with social cards cropped from each case study's cover
