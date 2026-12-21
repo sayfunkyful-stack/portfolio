@@ -1,0 +1,177 @@
+---
+import { getImage, Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import visuel from '@/assets/ade-visuel.webp';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { caseStudySchema } from '@/lib/schema';
+
+const project = await getEntry('work', 'ade');
+if (!project) throw new Error('Projet ADE introuvable');
+
+const { client, summary, cover, coverAlt } = project.data;
+const share = await getImage({ src: cover, width: 1200, height: 630, fit: 'cover', position: 'top', format: 'png' });
+
+const infos = [
+  { label: 'Client', value: 'Ville de Lausanne' },
+  { label: 'Période', value: '02.2026 – 05.2026' },
+  { label: 'Rôle', value: 'Coordinateur UI/UX' },
+  { label: 'Équipe', value: '5 collaborateurs' },
+  { label: 'Livrables', value: '12 pages responsive' },
+];
+
+const services = ['Design system', 'Tailwind', 'Atomic Design', 'WordPress'];
+
+const resume = [
+  {
+    title: 'Le problème',
+    text: 'Le site était la seule vitrine de l’association, mais il ne guidait ni les demandeurs d’emploi ni les bénévoles vers l’action recherchée.',
+  },
+  {
+    title: 'La solution',
+    text: 'Une arborescence avec une entrée par public, des parcours guidés en 3 étapes et un design system à composants conçu pour WordPress.',
+  },
+  {
+    title: 'Le résultat',
+    text: '9 pages repensées pour mobile et ordinateur, 60 composants réutilisables et un site que l’association peut faire évoluer.',
+  },
+];
+
+const missions = [
+  'Coordination de l’équipe et des phases du projet',
+  'Audit UX, personas, parcours et arborescence',
+  'Création du design system et de la bibliothèque de composants',
+  'Wireframes, maquettes et prototype, affinés avec le client',
+];
+
+const equipe = [
+  { name: 'Robin Schweizer', role: 'Coordinateur UI/UX', dot: 'bg-functional-warning' },
+  { name: 'Helder Silva', role: 'Designer UX', dot: 'bg-functional-success' },
+  { name: 'Sabrina Nicaty', role: 'Designer UX', dot: 'bg-functional-info' },
+  { name: 'Camille Fretier', role: 'Direction artistique', dot: 'bg-primary-base' },
+  { name: 'Sarah Marcoz', role: 'Direction artistique', dot: 'bg-functional-error' },
+];
+
+const sectionTitle = 'text-headline font-light';
+const cell = 'px-3 py-1.25 text-left';
+---
+
+<BaseLayout
+  title={`Étude de cas ${client}`}
+  description={summary}
+  image={cover}
+  imageAlt={coverAlt}
+  type="article"
+  structuredData={caseStudySchema(project, share.src)}
+>
+  <article>
+    <header class="shell pt-sp-3xl">
+      <nav aria-label="Fil d'Ariane" class="rise">
+        <ol class="flex items-center gap-2 text-sm text-text-muted">
+          <li>
+            <a class="transition-colors hover:text-text-default" href="/work/">
+              Projets
+            </a>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li>
+            <span aria-current="page" class="text-text-default">
+              ADE · Ville de Lausanne
+            </span>
+          </li>
+        </ol>
+      </nav>
+      <h1 class="rise mt-8 max-w-234 text-headline" style="--rise-step: 1">
+        Refondre le site de l'Association des demandeurs d'emploi
+      </h1>
+      <p class="rise mt-6 max-w-168 text-lg text-text-muted" style="--rise-step: 2">
+        Coordination de la refonte du site de l'ADE pour la Ville de Lausanne : conception UI/UX, design system Tailwind
+        et bibliothèque de composants.
+      </p>
+
+      <dl class="rise mt-12 flex flex-wrap gap-x-14 gap-y-6 border-t border-border-default pt-8" style="--rise-step: 3">
+        {infos.map((item) => (
+          <div class="flex flex-col gap-1">
+            <dt class="text-sm text-text-muted">{item.label}</dt>
+            <dd class="font-medium text-text-default">{item.value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <ul class="mt-6 flex flex-wrap gap-1.5" aria-label="Prestations">
+        {services.map((service) => (
+          <li class="chip">{service}</li>
+        ))}
+      </ul>
+    </header>
+
+    <div class="shell pt-sp-2xl">
+      <div class="overflow-hidden rounded-4xl">
+        <Image
+          src={visuel}
+          alt="Le nouveau site de l'ADE sur tablette et mobile : accueil, prise de rendez-vous, prestations et pages Nous soutenir"
+          widths={[800, 1200, 1600, 2304]}
+          sizes="(min-width: 80rem) 72rem, 90vw"
+          loading="eager"
+          fetchpriority="high"
+          class="w-full"
+        />
+      </div>
+    </div>
+
+    <section class="shell py-sp-5xl" aria-labelledby="resume-title">
+      <h2 id="resume-title" class={sectionTitle}>
+        Le projet en 30 secondes
+      </h2>
+      <div class="mt-sp-3xl flex max-w-208 flex-col gap-10">
+        {resume.map((item) => (
+          <div class="flex flex-col gap-5.5">
+            <h3 class="text-3xl font-semibold text-text-default">{item.title}</h3>
+            <p class="text-2xl font-light text-text-default">{item.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="shell py-sp-5xl" aria-labelledby="equipe-title">
+      <h2 id="equipe-title" class={sectionTitle}>
+        Ce que j'ai fait dans l'équipe
+      </h2>
+      <div class="mt-sp-3xl flex flex-col items-start gap-sp-3xl lg:flex-row">
+        <div class="flex flex-1 flex-col gap-7.5 py-3 text-text-default">
+          <p class="text-2xl font-medium">J’ai coordonné la refonte et piloté le design UI/UX :</p>
+          <ul class="list-disc pl-7.5 text-xl font-light">
+            {missions.map((mission) => (
+              <li>{mission}</li>
+            ))}
+          </ul>
+        </div>
+
+        <table class="w-full border border-border-strong text-lg lg:w-114.5">
+          <thead class="bg-background-surface">
+            <tr>
+              <th scope="col" class:list={[cell, 'font-semibold text-text-muted']}>
+                Membre
+              </th>
+              <th scope="col" class:list={[cell, 'font-semibold text-text-muted']}>
+                Rôle
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {equipe.map((member) => (
+              <tr class="border-t border-border-strong">
+                <td class:list={[cell, 'text-text-default']}>
+                  <span class="flex items-center gap-2.5">
+                    <span class:list={['size-2 shrink-0 rounded-full', member.dot]} aria-hidden="true" />
+                    {member.name}
+                  </span>
+                </td>
+                <td class:list={[cell, 'text-text-muted']}>{member.role}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </article>
+</BaseLayout>
