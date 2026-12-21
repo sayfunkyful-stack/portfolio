@@ -15,7 +15,7 @@ export const hero = {
 export const work = {
   eyebrow: 'Projets sélectionnés',
   title: 'Études de cas',
-  text: "Quatre projets, du design system à l'automatisation : le contexte, mes choix et ce qui a été livré.",
+  text: "Quatre projets, du design system à l'automatisation : le contexte, mes choix et ce qui a été livré.",
   /** Nombre d'études de cas affichées sur l'accueil. */
   limit: 4,
 };
@@ -49,7 +49,7 @@ export const services = {
 
 export const closing = {
   eyebrow: 'Travaillons ensemble',
-  title: 'Un projet à concevoir ?',
+  title: 'Un projet à concevoir ?',
   highlight: 'Parlons-en.',
   text: 'Que ce soit pour un mandat, un poste ou une collaboration, écrivez-moi.',
 };

@@ -20,7 +20,7 @@ export const resume = {
       role: 'Designer UI et intégrateur web',
       company: 'Troissix',
       period: '01.2026 – 07.2026',
-      text: 'Blog de marketing digital : design, intégration et optimisation SEO.',
+      text: 'Blog de marketing digital : design, intégration et optimisation SEO.',
     },
     {
       role: 'Designer UI/UX',
@@ -32,7 +32,7 @@ export const resume = {
       role: 'Coordinateur UI/UX',
       company: 'Ville de Lausanne',
       period: '02.2026 – 05.2026',
-      text: "Refonte du site de l'ADE : design system Tailwind, 90+ composants, 12 pages responsive.",
+      text: "Refonte du site de l'ADE : design system Tailwind, 90+ composants, 12 pages responsive.",
     },
     {
       role: 'Stagiaire UI/UX et marketing digital',

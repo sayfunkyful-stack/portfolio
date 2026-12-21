@@ -15,8 +15,8 @@ export const about = {
     {
       title: 'Parcours',
       paragraphs: [
-        "Médiamaticien CFC, j'ai commencé par le multimédia au sens large : graphisme, production audiovisuelle, développement web, puis marketing digital.",
-        'Depuis 2025, je me concentre sur le design UI/UX : refontes de sites, design systems et prototypes, pour des mandats réels comme pour des projets personnels.',
+        "Médiamaticien CFC, j'ai commencé par le multimédia au sens large : graphisme, production audiovisuelle, développement web, puis marketing digital.",
+        'Depuis 2025, je me concentre sur le design UI/UX : refontes de sites, design systems et prototypes, pour des mandats réels comme pour des projets personnels.',
       ],
     },
     {
@@ -39,7 +39,7 @@ export const about = {
     items: [
       {
         title: 'Comprendre avant de dessiner',
-        text: "Chaque décision part d'une analyse : benchmark, parcours, données.",
+        text: "Chaque décision part d'une analyse : benchmark, parcours, données.",
       },
       { title: "Le système d'abord", text: 'Des composants solides rendent chaque écran cohérent.' },
       { title: 'Du design au code', text: "Une maquette n'est finie que lorsqu'elle fonctionne en vrai." },

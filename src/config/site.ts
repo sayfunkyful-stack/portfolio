@@ -11,7 +11,7 @@ export const siteConfig = {
   tagline: 'Designer UI/UX basé à Lausanne. Médiamaticien CFC.',
   title: 'Robin Schweizer, designer UI/UX à Lausanne',
   description:
-    "Portfolio de Robin Schweizer, designer UI/UX et Médiamaticien CFC basé à Lausanne : design systems, refontes, prototypes et automatisations, de l'analyse UX au produit codé.",
+    "Portfolio de Robin Schweizer, designer UI/UX et Médiamaticien CFC basé à Lausanne : design systems, refontes, prototypes et automatisations, de l'analyse UX au produit codé.",
   siteUrl: 'https://robinschweizer.com',
   language: 'fr',
   locale: 'fr_CH',

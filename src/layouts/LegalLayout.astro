@@ -25,7 +25,7 @@ const updatedDate = new Date(`${updated}T00:00:00Z`);
       {description}
     </p>
     <p class="rise mt-4 text-sm text-text-muted" style="--rise-step: 2">
-      Dernière mise à jour :{' '}
+      Dernière mise à jour :{' '}
       <time datetime={updated}>
         {updatedDate.toLocaleDateString(siteConfig.dateLocale, { dateStyle: 'long', timeZone: 'UTC' })}
       </time>
