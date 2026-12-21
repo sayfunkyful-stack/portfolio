@@ -7,6 +7,8 @@ export const siteConfig = {
   name: 'Maria',
   /** Texte du logo dans le header et le footer, suivi d'un point jaune. */
   logo: 'Robin',
+  /** Phrase sous le logo dans le footer. */
+  tagline: 'Designer UI/UX basé à Lausanne. Médiamaticien CFC.',
   title: 'Maria - Product designer portfolio',
   description:
     'Maria is a product designer who turns dense workflows and fuzzy requirements into clear, trustworthy digital products. Selected work, case studies, and resume.',
@@ -40,12 +42,7 @@ export const siteConfig = {
     enabled: true,
   },
 
-  socials: [
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/' },
-    { label: 'Dribbble', href: 'https://dribbble.com/' },
-    { label: 'Behance', href: 'https://www.behance.net/' },
-    { label: 'Instagram', href: 'https://www.instagram.com/' },
-  ] satisfies NavLink[],
+  socials: [{ label: 'LinkedIn', href: 'https://www.linkedin.com/' }] satisfies NavLink[],
 };
 
 export const navigation: NavLink[] = [
@@ -55,7 +52,7 @@ export const navigation: NavLink[] = [
 ];
 
 export const legalLinks: NavLink[] = [
-  { label: 'Privacy', href: '/privacy/' },
-  { label: 'Terms', href: '/terms/' },
+  { label: 'Confidentialité', href: '/privacy/' },
+  { label: 'Conditions', href: '/terms/' },
   { label: 'Cookies', href: '/cookies/' },
 ];

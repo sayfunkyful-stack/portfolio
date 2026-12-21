@@ -548,6 +548,15 @@
     letter-spacing: -0.01em;
   }
 
+  /* Mot mis en avant en jaune : en sombre seulement, sur fond clair il serait illisible. */
+  .text-highlight {
+    color: var(--color-text-default);
+  }
+
+  .dark .text-highlight {
+    color: var(--color-primary-base);
+  }
+
   /* Bouton pill (Figma « Button ») : MD py-3 px-6 text-base, SM py-2 px-4 text-sm. */
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold whitespace-nowrap;
