@@ -97,7 +97,7 @@ Correspondance des styles Maria :
 
 | Maria                                       | Robin                                                          |
 | ------------------------------------------- | -------------------------------------------------------------- |
-| `text-display` (titre hero)                 | `text-8xl`, 400                                                |
+| `text-display` (titre hero)                 | `text-7xl`, 400                                                |
 | `text-headline` (titre de page, CTA)        | `text-6xl`, 400                                                |
 | `text-section` (titre de section, chiffres) | `text-5xl`, 400                                                |
 | `text-title` (titre de carte)               | `text-2xl` 500 (cartes projet), `text-xl` 500 (cartes service) |
