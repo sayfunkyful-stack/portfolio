@@ -29,7 +29,7 @@ Maria is a free Astro theme for UX designers, product designers, and anyone whos
 - Entrance and scroll-reveal motion in CSS only, switched off for reduced-motion users
 - Responsive, optimized images through Astro's image pipeline, with social cards cropped from each case study's cover
 - Canonical URLs, Open Graph and Twitter/X cards, sitemap, `robots.txt`, and JSON-LD for the site, profile pages, case studies, and breadcrumbs
-- Self-hosted Hanken Grotesk and Instrument Serif, a local Lucide icon set, and design tokens in one stylesheet
+- Self-hosted Poppins and Fraunces, a local Lucide icon set, and design tokens in one stylesheet
 - Static output with no framework islands and only a few small scripts
 - Landmarks, labelled controls, visible focus states, and keyboard support throughout
 
@@ -39,7 +39,7 @@ Maria is a free Astro theme for UX designers, product designers, and anyone whos
 - Tailwind CSS 4 via the Vite plugin
 - TypeScript, Astro content collections
 - `@astrojs/sitemap`, Sharp
-- Self-hosted Hanken Grotesk and Instrument Serif, Lucide and Bootstrap Icons, each with its license notice
+- Self-hosted Poppins and Fraunces, Lucide and Bootstrap Icons, each with its license notice
 
 ## Requirements
 
@@ -93,7 +93,7 @@ MIT — free for personal and commercial projects. See [LICENSE](./LICENSE), whi
 
 ## Credits
 
-- [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk) by Alfredo Marco Pradil, under the SIL Open Font License
-- [Instrument Serif](https://github.com/Instrument/instrument-serif) by Instrument, under the SIL Open Font License
+- [Poppins](https://github.com/itfoundry/Poppins) by Indian Type Foundry, under the SIL Open Font License
+- [Fraunces](https://github.com/undercasetype/Fraunces) by Undercase Type, under the SIL Open Font License
 - [Lucide](https://lucide.dev/), under the ISC License
 - [Bootstrap Icons](https://icons.getbootstrap.com/), under the MIT License

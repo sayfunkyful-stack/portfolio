@@ -24,10 +24,10 @@ SOFTWARE.
 
 Third-party assets bundled with this theme keep their own licenses:
 
-- Hanken Grotesk (public/fonts/hanken-grotesk) — SIL Open Font License 1.1.
-  See public/fonts/hanken-grotesk/OFL.txt.
-- Instrument Serif (public/fonts/instrument-serif) — SIL Open Font License 1.1.
-  See public/fonts/instrument-serif/OFL.txt.
+- Poppins (public/fonts/poppins) — SIL Open Font License 1.1.
+  See public/fonts/poppins/OFL.txt.
+- Fraunces (public/fonts/fraunces) — SIL Open Font License 1.1.
+  See public/fonts/fraunces/OFL.txt.
 - Lucide icons (src/icons/lucide) — ISC License.
   See src/icons/lucide/LICENSE.
 - Bootstrap Icons (src/icons/bootstrap) — MIT License.

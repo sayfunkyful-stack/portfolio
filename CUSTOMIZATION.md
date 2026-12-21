@@ -198,7 +198,7 @@ Dark mode is the `dark` class on `<html>`. Use the `dark:` variant in markup, or
 
 ## Fonts
 
-Hanken Grotesk and Instrument Serif are self-hosted in [public/fonts](./public/fonts) and declared at the top of `global.css`. Only the serif italic is bundled, since it is only used for accents. To change them, replace the files, update the `@font-face` rules, set `--font-sans` and `--font-serif` in the `@theme` block, and update the preloaded file in `BaseLayout.astro`.
+Poppins (300–700) and Fraunces are self-hosted in [public/fonts](./public/fonts) and declared at the top of `global.css`. Only the serif italic is bundled, since it is only used for accents. To change them, replace the files, update the `@font-face` rules, set `--font-sans` and `--font-serif` in the `@theme` block, and update the preloaded file in `BaseLayout.astro`.
 
 ## Icons
 
