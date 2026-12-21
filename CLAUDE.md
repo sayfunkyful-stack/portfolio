@@ -19,7 +19,7 @@ Objectif : appliquer le design system Tailwind de Robin et son contenu, sans rep
 - Astro 7 avec MDX et content collections (études de cas en `.mdx`)
 - Tailwind CSS 4 via `@tailwindcss/vite` ; thème défini dans `src/styles/global.css` (`@theme`)
 - TypeScript
-- Hébergement visé : Vercel, Netlify ou Cloudflare Pages (statique), domaine `robinschweizer.com`
+- Hébergement : Cloudflare Pages (statique), domaine `robinschweizer.com`
 
 ## Source de design : Figma
 
@@ -166,4 +166,4 @@ Langue : français. Une version anglaise est prévue plus tard (i18n à planifie
 
 - Visuels des projets et portrait (emplacements vides dans Figma)
 - Relecture des textes rédigés : À propos, principes, « Ce que je retiens »
-- Lien LinkedIn, adresse e-mail de contact, PDF du CV
+- PDF du CV

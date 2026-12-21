@@ -3,6 +3,8 @@ export interface NavLink {
   href: string;
 }
 
+const email = 'robinschweizer@hotmail.com';
+
 export const siteConfig = {
   name: 'Robin Schweizer',
   /** Texte du logo dans le header et le footer, suivi d'un point jaune. */
@@ -22,7 +24,7 @@ export const siteConfig = {
     name: 'Robin Schweizer',
     role: 'Designer UI/UX',
     location: 'Lausanne, Suisse',
-    email: 'hello@example.com',
+    email,
   },
 
   /** Pastille au-dessus du titre de l'accueil. `enabled: false` pour la retirer. */
@@ -32,12 +34,12 @@ export const siteConfig = {
   },
 
   /** Bouton à droite du header et dans le menu mobile. */
-  action: { label: 'Me contacter', href: 'mailto:hello@example.com' },
+  action: { label: 'Me contacter', href: `mailto:${email}` },
 
   /** Un PDF dans `public/`, proposé sur la page CV. Laisser vide pour masquer le bouton. */
   resumePdf: '',
 
-  socials: [{ label: 'LinkedIn', href: 'https://www.linkedin.com/' }] satisfies NavLink[],
+  socials: [{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/robin-schweizer/' }] satisfies NavLink[],
 };
 
 export const navigation: NavLink[] = [
