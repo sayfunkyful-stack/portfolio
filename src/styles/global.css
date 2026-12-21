@@ -166,6 +166,9 @@
   --color-functional-warning: #f59e0b;
   --color-functional-error: #ef4444;
   --color-functional-info: #3b82f6;
+
+  /* Voile derrière les dialogues (backdrop). */
+  --color-overlay: rgb(16 11 0 / 0.4);
 }
 
 :root.dark {
@@ -185,6 +188,8 @@
   --color-primary-dark: #fffcb2;
   --color-primary-light: #8f8b19;
   --color-primary-subtle: #28270b;
+
+  --color-overlay: rgb(0 0 0 / 0.6);
 }
 
 /* Valeurs responsives : base 375, puis redéfinies à chaque breakpoint. */
