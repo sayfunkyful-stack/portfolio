@@ -15,7 +15,7 @@ const { title, client, year, services, cover, coverAlt, tint } = project.data;
 ---
 
 <article class="project-card reveal relative" style={`--tint: ${tint}`}>
-  <div class="tint-panel relative aspect-5/4 overflow-hidden rounded-card">
+  <div class="tint-panel relative aspect-5/4 overflow-hidden rounded-3xl">
     <Image
       src={cover}
       alt={coverAlt}
@@ -26,17 +26,17 @@ const { title, client, year, services, cover, coverAlt, tint } = project.data;
       class="project-shot shot absolute top-[12%] left-[8%] w-[115%] max-w-none"
     />
     <span
-      class="project-badge absolute top-5 right-5 grid size-11 place-items-center rounded-full bg-inverse text-on-inverse"
+      class="project-badge absolute top-5 right-5 grid size-11 place-items-center rounded-full bg-text-default text-text-inverse"
       aria-hidden="true"
     >
       <Icon name="arrow-up-right" class="size-5" />
     </span>
   </div>
-  <div class="mt-5 flex items-center justify-between gap-4 text-sm text-muted">
-    <span class="font-medium text-ink">{client}</span>
+  <div class="mt-5 flex items-center justify-between gap-4 text-sm text-text-muted">
+    <span class="font-medium text-text-default">{client}</span>
     <span>{year}</span>
   </div>
-  <Heading class="mt-2 text-2xl font-medium">
+  <Heading class="mt-2 text-2xl font-medium text-text-default">
     <a href={projectHref(project)} class="after:absolute after:inset-0 focus-visible:outline-none">
       {title}
     </a>
@@ -52,9 +52,9 @@ const { title, client, year, services, cover, coverAlt, tint } = project.data;
 
 <style>
   .project-card:has(a:focus-visible) {
-    outline: 2px solid var(--ink);
+    outline: 2px solid var(--color-border-focus);
     outline-offset: 8px;
-    border-radius: var(--radius-card);
+    border-radius: var(--radius-3xl);
   }
 
   .project-badge {
