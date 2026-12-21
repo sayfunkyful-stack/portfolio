@@ -5,6 +5,8 @@ export interface NavLink {
 
 export const siteConfig = {
   name: 'Maria',
+  /** Texte du logo dans le header et le footer, suivi d'un point jaune. */
+  logo: 'Robin',
   title: 'Maria - Product designer portfolio',
   description:
     'Maria is a product designer who turns dense workflows and fuzzy requirements into clear, trustworthy digital products. Selected work, case studies, and resume.',

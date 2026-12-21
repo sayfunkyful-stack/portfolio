@@ -1,7 +1,7 @@
 ---
 import ThemeToggle from '@/components/chrome/ThemeToggle.astro';
 import Icon from '@/components/ui/Icon.astro';
-import Logomark from '@/components/ui/Logomark.astro';
+import Logo from '@/components/ui/Logo.astro';
 import { navigation, siteConfig } from '@/config/site';
 
 const path = Astro.url.pathname;
@@ -10,9 +10,8 @@ const current = (href: string) => (path === href ? 'page' : path.startsWith(href
 
 <header class="site-header sticky top-0 z-40 h-(--header-h) border-b border-transparent bg-canvas">
   <div class="shell flex h-full items-center gap-4">
-    <a href="/" class="flex items-center gap-2.5 rounded-lg text-[1.15rem] font-semibold tracking-[-0.03em]">
-      <Logomark />
-      <span>{siteConfig.name}</span>
+    <a href="/" class="flex items-center rounded-lg">
+      <Logo />
       <span class="sr-only">, home</span>
     </a>
 
@@ -48,9 +47,8 @@ const current = (href: string) => (path === href ? 'page' : path.startsWith(href
 
   <dialog id="mobile-nav" aria-label="Menu" class="mobile-nav md:hidden">
     <div class="shell flex h-(--header-h) items-center justify-between">
-      <a href="/" class="flex items-center gap-2.5 text-[1.15rem] font-semibold tracking-[-0.03em]">
-        <Logomark />
-        <span>{siteConfig.name}</span>
+      <a href="/" class="flex items-center rounded-lg">
+        <Logo />
         <span class="sr-only">, home</span>
       </a>
       <button

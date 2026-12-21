@@ -1,0 +1,25 @@
+---
+import { siteConfig } from '@/config/site';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<span class:list={['text-lg font-semibold text-text-default', className]}>
+  {siteConfig.logo}
+  <span class="logo-dot">.</span>
+</span>
+
+<style>
+  /* Point jaune en sombre ; en clair, le jaune sur fond clair serait quasi invisible. */
+  .logo-dot {
+    color: var(--color-text-default);
+  }
+
+  :global(.dark) .logo-dot {
+    color: var(--color-primary-base);
+  }
+</style>

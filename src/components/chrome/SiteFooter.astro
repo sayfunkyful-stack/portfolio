@@ -1,6 +1,6 @@
 ---
 import Icon from '@/components/ui/Icon.astro';
-import Logomark from '@/components/ui/Logomark.astro';
+import Logo from '@/components/ui/Logo.astro';
 import { closing } from '@/config/home';
 import { legalLinks, navigation, siteConfig } from '@/config/site';
 import { socialIcon } from '@/lib/socials';
@@ -41,9 +41,8 @@ const year = new Date().getFullYear();
 <footer class="mt-24 border-t border-line sm:mt-32">
   <div class="shell grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
     <div>
-      <a href="/" class="inline-flex items-center gap-2.5 text-[1.15rem] font-semibold tracking-[-0.03em]">
-        <Logomark />
-        <span>{siteConfig.name}</span>
+      <a href="/" class="inline-flex items-center rounded-lg">
+        <Logo />
         <span class="sr-only">, home</span>
       </a>
       <p class="mt-5 max-w-xs text-muted">
