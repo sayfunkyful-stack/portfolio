@@ -146,26 +146,25 @@ The bundled text is a starting point, not legal advice. Have it reviewed for you
 
 ## Theme Tokens
 
-Colors, shadows, the header height, and the page width are CSS custom properties at the top of [src/styles/global.css](./src/styles/global.css), defined once in `:root` and again for dark mode in `:root.dark`:
+Every design token comes from the Figma file and is defined in [src/styles/global.css](./src/styles/global.css). Colors are semantic, with light values in `@theme static` and dark values in `:root.dark`:
 
 ```css
-:root {
-  --canvas: #fafaf7;
-  --surface: #ffffff;
-  --sunken: #f2f2ed;
-  --line: #e6e5df;
-  --ink: #121211;
-  --body: #3b3b38;
-  --muted: #6a6964;
-  --accent: #d4f84a;
-  --on-accent: #121211;
+@theme static {
+  --color-background-page: #f5f5f4;
+  --color-background-surface: #fafaf9;
+  --color-background-elevated: #e7e5e4;
+  --color-text-default: #100b00;
+  --color-text-muted: #57534e;
+  --color-border-default: #e7e5e4;
+  --color-primary-base: #fffa72;
+  --color-overlay: rgb(16 11 0 / 0.4);
   /* ... */
 }
 ```
 
-To rebrand, change `--accent` and `--accent-strong`, its hover state. `--on-accent` is the text color on top of the accent and needs enough contrast against it. The `--night` tokens color the closing panel, which stays dark in both modes.
+They are Tailwind colors, so `bg-background-surface`, `text-text-muted`, `border-border-default`, and `bg-primary-base` work in markup.
 
-The tokens are also Tailwind colors, so `bg-sunken`, `text-muted`, `border-line`, and `bg-accent` work in markup. The type scale (`text-display`, `text-headline`, `text-section`, `text-title`, `text-lead`) is defined in the `@theme` block of the same file.
+Text sizes, line heights, section spacing (`--sp-lg` to `--sp-6xl`, used as `py-sp-5xl`, `gap-sp-lg`, and so on), and the grid margin change at each breakpoint: they are redefined in media queries on `:root`, then referenced in `@theme`. The title styles `text-display`, `text-headline`, and `text-section` set size, line height, weight 400, and tight letter spacing in one class.
 
 Shared pieces such as `.btn`, `.eyebrow`, `.serif`, `.chip`, and the case study `.prose` styles are in the components layer of `global.css`.
 

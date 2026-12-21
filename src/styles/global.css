@@ -401,55 +401,9 @@
   --text-section--letter-spacing: var(--tracking-tight);
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-
-  /* @deprecated — alias Maria, retirés à l'étape 2 (composants). */
-  --color-canvas: var(--canvas);
-  --color-surface: var(--surface);
-  --color-sunken: var(--sunken);
-  --color-line: var(--line);
-  --color-line-strong: var(--line-strong);
-  --color-ink: var(--ink);
-  --color-body: var(--body);
-  --color-muted: var(--muted);
-  --color-accent: var(--accent);
-  --color-accent-strong: var(--accent-strong);
-  --color-on-accent: var(--on-accent);
-  --color-inverse: var(--inverse);
-  --color-on-inverse: var(--on-inverse);
-  --color-night: var(--night);
-  --color-night-ink: var(--night-ink);
-  --color-night-muted: var(--night-muted);
-
-  --text-title: var(--fs-2xl);
-  --text-title--line-height: var(--lh-2xl);
-  --text-lead: var(--fs-lg);
-  --text-lead--line-height: var(--lh-lg);
-
-  --radius-card: var(--radius-3xl);
-  --radius-panel: var(--radius-2xl);
 }
 
 :root {
-  /* @deprecated — alias Maria, retirés à l'étape 2 (composants). */
-  --canvas: var(--color-background-page);
-  --surface: var(--color-background-surface);
-  --sunken: var(--color-background-elevated);
-  --line: var(--color-border-default);
-  --line-strong: var(--color-border-strong);
-  --ink: var(--color-text-default);
-  --body: var(--color-text-muted);
-  --muted: var(--color-text-muted);
-  --accent: var(--color-primary-base);
-  --accent-strong: var(--color-primary-dark);
-  --on-accent: var(--color-text-on-primary);
-  --inverse: var(--color-text-default);
-  --on-inverse: var(--color-text-inverse);
-  --night: var(--color-background-surface);
-  --night-ink: var(--color-text-default);
-  --night-muted: var(--color-text-muted);
-  --gutter: var(--grid-margin);
-
-  --shadow-card: 0 1px 2px rgb(16 11 0 / 0.05), 0 12px 32px -12px rgb(16 11 0 / 0.16);
   --shadow-shot: 0 2px 6px rgb(16 11 0 / 0.06), 0 30px 60px -24px rgb(16 11 0 / 0.3);
   --header-h: 4.5rem;
   --measure: 80rem;
@@ -457,7 +411,6 @@
 }
 
 :root.dark {
-  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -12px rgb(0 0 0 / 0.6);
   --shadow-shot: 0 2px 6px rgb(0 0 0 / 0.3), 0 30px 60px -24px rgb(0 0 0 / 0.7);
   color-scheme: dark;
 }
