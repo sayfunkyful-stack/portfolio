@@ -30,7 +30,7 @@ export const siteConfig = {
   },
 
   /** The button at the end of the header and in the mobile menu. */
-  action: { label: 'Get in touch', href: 'mailto:hello@example.com' },
+  action: { label: 'Me contacter', href: 'mailto:hello@example.com' },
 
   /** A PDF in `public/`, offered on the resume page. Leave empty to hide the button. */
   resumePdf: '',
@@ -49,9 +49,9 @@ export const siteConfig = {
 };
 
 export const navigation: NavLink[] = [
-  { label: 'Work', href: '/work/' },
-  { label: 'About', href: '/about/' },
-  { label: 'Resume', href: '/resume/' },
+  { label: 'Projets', href: '/work/' },
+  { label: 'À propos', href: '/about/' },
+  { label: 'CV', href: '/resume/' },
 ];
 
 export const legalLinks: NavLink[] = [

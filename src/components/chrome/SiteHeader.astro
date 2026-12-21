@@ -6,20 +6,24 @@ import { navigation, siteConfig } from '@/config/site';
 
 const path = Astro.url.pathname;
 const current = (href: string) => (path === href ? 'page' : path.startsWith(href) ? 'true' : undefined);
+const navLink =
+  'inline-flex min-h-10 items-center text-sm font-medium text-text-muted transition-colors hover:text-text-default aria-[current]:text-text-default';
+const mobileLink =
+  'mobile-link flex min-h-15 items-center border-b border-border-default text-3xl font-medium text-text-default';
 ---
 
-<header class="site-header sticky top-0 z-40 h-(--header-h) border-b border-transparent bg-canvas">
+<header class="sticky top-0 z-40 h-(--header-h) border-b border-border-default bg-background-page">
   <div class="shell flex h-full items-center gap-4">
     <a href="/" class="flex items-center rounded-lg">
       <Logo />
-      <span class="sr-only">, home</span>
+      <span class="sr-only">, accueil</span>
     </a>
 
-    <nav aria-label="Main" class="ml-auto hidden md:block">
-      <ul class="flex items-center gap-1">
+    <nav aria-label="Principale" class="ml-auto hidden md:block">
+      <ul class="flex items-center gap-6">
         {navigation.map((link) => (
           <li>
-            <a href={link.href} class="nav-link" aria-current={current(link.href)}>
+            <a href={link.href} class={navLink} aria-current={current(link.href)}>
               {link.label}
             </a>
           </li>
@@ -27,14 +31,14 @@ const current = (href: string) => (path === href ? 'page' : path.startsWith(href
       </ul>
     </nav>
 
-    <div class="ml-auto flex items-center gap-1.5 md:ml-2">
+    <div class="ml-auto flex items-center gap-2 md:ml-0">
       <ThemeToggle />
-      <a class="btn btn-primary btn-sm ml-1 hidden sm:inline-flex" href={siteConfig.action.href}>
+      <a class="btn btn-primary btn-sm hidden sm:inline-flex" href={siteConfig.action.href}>
         {siteConfig.action.label}
       </a>
       <button
         type="button"
-        class="grid size-10 place-items-center rounded-full hover:bg-sunken md:hidden"
+        class="grid size-10 place-items-center rounded-full text-text-default hover:bg-background-elevated md:hidden"
         commandfor="mobile-nav"
         command="show-modal"
         aria-haspopup="dialog"
@@ -45,32 +49,36 @@ const current = (href: string) => (path === href ? 'page' : path.startsWith(href
     </div>
   </div>
 
-  <dialog id="mobile-nav" aria-label="Menu" class="mobile-nav md:hidden">
+  <dialog
+    id="mobile-nav"
+    aria-label="Menu"
+    class="mobile-nav m-0 h-dvh max-h-none w-full max-w-none border-0 bg-background-page p-0 pb-8 text-text-default md:hidden"
+  >
     <div class="shell flex h-(--header-h) items-center justify-between">
       <a href="/" class="flex items-center rounded-lg">
         <Logo />
-        <span class="sr-only">, home</span>
+        <span class="sr-only">, accueil</span>
       </a>
       <button
         type="button"
-        class="grid size-10 place-items-center rounded-full hover:bg-sunken"
+        class="grid size-10 place-items-center rounded-full hover:bg-background-elevated"
         commandfor="mobile-nav"
         command="close"
-        aria-label="Close menu"
+        aria-label="Fermer le menu"
       >
         <Icon name="x" class="size-5" />
       </button>
     </div>
-    <nav aria-label="Mobile" class="shell mt-4">
+    <nav aria-label="Menu mobile" class="shell mt-4">
       <ul class="grid">
         <li>
-          <a href="/" class="mobile-link" aria-current={path === '/' ? 'page' : undefined}>
-            Home
+          <a href="/" class={mobileLink} aria-current={path === '/' ? 'page' : undefined}>
+            Accueil
           </a>
         </li>
         {navigation.map((link) => (
           <li>
-            <a href={link.href} class="mobile-link" aria-current={current(link.href)}>
+            <a href={link.href} class={mobileLink} aria-current={current(link.href)}>
               {link.label}
             </a>
           </li>
@@ -103,69 +111,21 @@ const current = (href: string) => (path === href ? 'page' : path.startsWith(href
 </script>
 
 <style>
-  @supports (animation-timeline: scroll()) {
-    .site-header {
-      animation: header-line linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 4rem;
-    }
-  }
-
-  @keyframes header-line {
-    to {
-      border-bottom-color: var(--line);
-    }
-  }
-
-  .nav-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.5rem;
-    padding: 0.4rem 0.9rem;
-    border-radius: 999px;
-    color: var(--body);
-    font-size: 0.95rem;
-    font-weight: 500;
-    transition:
-      color 160ms ease,
-      background-color 160ms ease;
-  }
-
-  .nav-link:hover,
-  .nav-link[aria-current] {
-    color: var(--ink);
-    background: var(--sunken);
-  }
-
   .mobile-nav {
     position: fixed;
     inset: 0;
-    width: 100%;
-    max-width: none;
-    height: 100dvh;
-    max-height: none;
-    margin: 0;
-    padding: 0 0 2rem;
-    border: 0;
-    background: var(--canvas);
-    color: var(--ink);
-  }
-
-  .mobile-link {
-    display: flex;
-    align-items: center;
-    min-height: 3.75rem;
-    border-bottom: 1px solid var(--line);
-    font-size: 1.75rem;
-    font-weight: 500;
-    letter-spacing: -0.03em;
   }
 
   .mobile-link[aria-current] {
     text-decoration: underline;
-    text-decoration-color: var(--accent);
+    text-decoration-color: var(--color-text-default);
     text-decoration-thickness: 3px;
     text-underline-offset: 0.25em;
+  }
+
+  /* Jaune en sombre seulement : sur fond clair, il serait invisible. */
+  :global(.dark) .mobile-link[aria-current] {
+    text-decoration-color: var(--color-primary-base);
   }
 
   @media (prefers-reduced-motion: no-preference) {
