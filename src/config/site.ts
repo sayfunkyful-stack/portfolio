@@ -4,37 +4,37 @@ export interface NavLink {
 }
 
 export const siteConfig = {
-  name: 'Maria',
+  name: 'Robin Schweizer',
   /** Texte du logo dans le header et le footer, suivi d'un point jaune. */
   logo: 'Robin',
   /** Phrase sous le logo dans le footer. */
   tagline: 'Designer UI/UX basé à Lausanne. Médiamaticien CFC.',
-  title: 'Maria - Product designer portfolio',
+  title: 'Robin Schweizer, designer UI/UX à Lausanne',
   description:
-    'Maria is a product designer who turns dense workflows and fuzzy requirements into clear, trustworthy digital products. Selected work, case studies, and resume.',
-  siteUrl: 'https://maria.xocoweb.workers.dev',
-  language: 'en',
-  locale: 'en_US',
-  dateLocale: 'en-US',
+    "Portfolio de Robin Schweizer, designer UI/UX et Médiamaticien CFC basé à Lausanne : design systems, refontes, prototypes et automatisations, de l'analyse UX au produit codé.",
+  siteUrl: 'https://robinschweizer.com',
+  language: 'fr',
+  locale: 'fr_CH',
+  dateLocale: 'fr-CH',
   socialImage: '/og-image.png',
 
   author: {
-    name: 'Maria Ionescu',
-    role: 'Product Designer',
-    location: 'Lisbon, Portugal',
+    name: 'Robin Schweizer',
+    role: 'Designer UI/UX',
+    location: 'Lausanne, Suisse',
     email: 'hello@example.com',
   },
 
-  /** The pill above the homepage headline. Set `enabled: false` to remove it. */
+  /** Pastille au-dessus du titre de l'accueil. `enabled: false` pour la retirer. */
   availability: {
     enabled: true,
-    label: 'Available for new projects from January 2027',
+    label: 'Designer UI/UX · Lausanne',
   },
 
-  /** The button at the end of the header and in the mobile menu. */
+  /** Bouton à droite du header et dans le menu mobile. */
   action: { label: 'Me contacter', href: 'mailto:hello@example.com' },
 
-  /** A PDF in `public/`, offered on the resume page. Leave empty to hide the button. */
+  /** Un PDF dans `public/`, proposé sur la page CV. Laisser vide pour masquer le bouton. */
   resumePdf: '',
 
   /** The banner and preferences dialog. Set `enabled: false` to remove both. */

@@ -52,7 +52,7 @@ export const caseStudySchema = (project: Project, image: string) => ({
   '@graph': [
     {
       '@type': 'CreativeWork',
-      name: `${project.data.client} case study`,
+      name: `Étude de cas ${project.data.client}`,
       headline: project.data.title,
       description: project.data.summary,
       image: absolute(image),
@@ -62,8 +62,8 @@ export const caseStudySchema = (project: Project, image: string) => ({
       inLanguage: siteConfig.language,
     },
     breadcrumbs([
-      { name: 'Home', href: '/' },
-      { name: 'Work', href: '/work/' },
+      { name: 'Accueil', href: '/' },
+      { name: 'Projets', href: '/work/' },
       { name: project.data.client, href: projectHref(project) },
     ]),
   ],

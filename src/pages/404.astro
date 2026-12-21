@@ -5,24 +5,24 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
-  title="Page not found"
-  description="The page you were looking for could not be found."
+  title="Page introuvable"
+  description="La page que vous cherchez n'existe pas ou a été déplacée."
   noindex
   closing={false}
 >
-  <section class="shell grid min-h-[70vh] place-items-center py-20 text-center">
+  <section class="shell grid min-h-[70vh] place-items-center py-sp-5xl text-center">
     <div>
-      <p class="rise font-serif text-[clamp(6rem,4rem+10vw,12rem)] leading-none text-muted italic">404</p>
+      <p class="rise serif text-9xl text-text-muted">404</p>
       <h1 class="rise mt-4 text-section" style="--rise-step: 1">
-        This page took a different path.
+        Cette page a pris un autre chemin.
       </h1>
-      <p class="rise mx-auto mt-5 max-w-md text-lead text-muted" style="--rise-step: 2">
-        The link may be outdated, or the page may have moved. Try one of these instead.
+      <p class="rise mx-auto mt-5 max-w-md text-lg text-text-muted" style="--rise-step: 2">
+        Le lien est peut-être ancien, ou la page a été déplacée. Essayez plutôt l'une de celles-ci.
       </p>
       <div class="rise mt-10 flex flex-wrap justify-center gap-3" style="--rise-step: 3">
         <a class="btn btn-primary" href="/">
           <Icon name="arrow-left" class="size-4" />
-          Back home
+          Retour à l'accueil
         </a>
         {navigation.map((link) => (
           <a class="btn btn-ghost" href={link.href}>
