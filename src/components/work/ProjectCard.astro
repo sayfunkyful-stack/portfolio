@@ -11,7 +11,7 @@ interface Props {
 }
 
 const { project, eager = false, headingLevel: Heading = 'h3' } = Astro.props;
-const { title, client, year, services, cover, coverAlt, tint } = project.data;
+const { title, client, year, role, services, cover, coverAlt, tint } = project.data;
 ---
 
 <article class="project-card reveal relative" style={tint ? `--tint: ${tint}` : undefined}>
@@ -34,7 +34,7 @@ const { title, client, year, services, cover, coverAlt, tint } = project.data;
   </div>
   <div class="mt-5 flex items-center justify-between gap-4 text-sm text-text-muted">
     <span class="font-medium text-text-default">{client}</span>
-    <span>{year}</span>
+    <span>{role} · {year}</span>
   </div>
   <Heading class="mt-2 text-2xl font-medium text-text-default">
     <a href={projectHref(project)} class="after:absolute after:inset-0 focus-visible:outline-none">
@@ -42,7 +42,7 @@ const { title, client, year, services, cover, coverAlt, tint } = project.data;
     </a>
   </Heading>
   {services.length > 0 && (
-    <ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Services">
+    <ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Prestations">
       {services.slice(0, 3).map((service) => (
         <li class="chip">{service}</li>
       ))}
