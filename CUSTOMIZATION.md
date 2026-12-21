@@ -8,39 +8,38 @@ Edit [src/config/site.ts](./src/config/site.ts) first. It holds your name and ro
 
 Set `siteConfig.siteUrl` before building for production. Canonical URLs, social image URLs, `robots.txt`, the sitemap, and JSON-LD all derive from it.
 
-| Key            | What it controls                                                                                   |
-| -------------- | -------------------------------------------------------------------------------------------------- |
-| `name`         | The wordmark in the header and footer, and the `<title>` suffix on every page                      |
-| `title`        | The homepage `<title>` and the default social title                                                |
-| `description`  | The default meta description                                                                       |
-| `siteUrl`      | The production domain, without a trailing slash                                                    |
-| `language`     | The `lang` attribute and the language in structured data                                           |
-| `locale`       | The Open Graph locale, for example `en_US`                                                         |
-| `dateLocale`   | How dates on the legal page are written, for example `fr-CH`                                       |
-| `socialImage`  | The default Open Graph and Twitter/X image, a path in `public/`                                    |
-| `author`       | Your name, role, location, and email, used in the footer, CTAs, and JSON-LD                        |
-| `availability` | The pill above the homepage headline; set `enabled: false` to remove it                            |
-| `action`       | The button at the end of the header and in the mobile menu                                         |
-| `resumePdf`    | A PDF in `public/` offered on the resume page; leave empty to hide the button                      |
-| `socials`      | The links in the footer; LinkedIn, Dribbble, Behance, Instagram, GitHub, and X get their own icons |
+| Key            | What it controls                                                              |
+| -------------- | ----------------------------------------------------------------------------- |
+| `name`         | The wordmark in the header and footer, and the `<title>` suffix on every page |
+| `title`        | The homepage `<title>` and the default social title                           |
+| `description`  | The default meta description                                                  |
+| `siteUrl`      | The production domain, without a trailing slash                               |
+| `language`     | The `lang` attribute and the language in structured data                      |
+| `locale`       | The Open Graph locale, for example `en_US`                                    |
+| `dateLocale`   | How dates on the legal page are written, for example `fr-CH`                  |
+| `socialImage`  | The default Open Graph and Twitter/X image, a path in `public/`               |
+| `author`       | Your name, role, location, and email, used in the footer, CTAs, and JSON-LD   |
+| `availability` | The pill above the homepage headline; set `enabled: false` to remove it       |
+| `action`       | The button at the end of the header and in the mobile menu                    |
+| `resumePdf`    | A PDF in `public/` offered on the resume page; leave empty to hide the button |
+| `socials`      | The text links in the footer's Réseaux column                                 |
 
 `navigation` in the same file is the header and mobile menu, and `legalLinks` is the list of links in the footer's bottom bar.
 
-The logo mark is [src/components/ui/Logomark.astro](./src/components/ui/Logomark.astro), an inline SVG used in the header, mobile menu, and footer. Replace its contents with your own mark. The favicon is [public/favicon.svg](./public/favicon.svg).
+The logo is [src/components/ui/Logo.astro](./src/components/ui/Logo.astro): the text `logo` from `site.ts` followed by a dot, used in the header, mobile menu, and footer. The favicon is [public/favicon.svg](./public/favicon.svg).
 
 ## Homepage
 
 The homepage is assembled in [src/pages/index.astro](./src/pages/index.astro) from sections in [src/components/home](./src/components/home), with copy in [src/config/home.ts](./src/config/home.ts):
 
-| Section        | Component                               | Config key     |
-| -------------- | --------------------------------------- | -------------- |
-| Hero and facts | `Hero.astro`                            | `hero`         |
-| Case studies   | `index.astro`, `work/ProjectCard.astro` | `work`         |
-| Services       | `Services.astro`                        | `services`     |
-| Testimonials   | `Testimonials.astro`                    | `testimonials` |
-| Closing panel  | `chrome/SiteFooter.astro`               | `closing`      |
+| Section        | Component                               | Config key |
+| -------------- | --------------------------------------- | ---------- |
+| Hero and facts | `Hero.astro`                            | `hero`     |
+| Case studies   | `index.astro`, `work/ProjectCard.astro` | `work`     |
+| Services       | `Services.astro`                        | `services` |
+| Closing panel  | `chrome/SiteFooter.astro`               | `closing`  |
 
-The hero headline is `greeting`, `title`, then `highlight`, which is set in the serif italic. `work.limit` sets how many case studies appear; projects with `featured: true` come first. Service icons are file names from [src/icons/lucide](./src/icons/lucide). Remove a component from `index.astro` to drop its section.
+The hero headline is `title`, then `highlight` (set in the serif italic), then `after`. `work.limit` sets how many case studies appear; projects with `featured: true` come first. Service icons are file names from [src/icons/lucide](./src/icons/lucide). Remove a component from `index.astro` to drop its section.
 
 The closing panel appears above the footer on every page except the legal page and the 404. Pass `closing={false}` to `BaseLayout` to hide it on any other page.
 
@@ -132,9 +131,9 @@ The components live in [src/components/mdx](./src/components/mdx). To add your o
 
 ## About and Resume
 
-The About page copy lives in [src/config/about.ts](./src/config/about.ts): the headline, intro, the editorial sections, and the principles. Replace the portrait at [src/assets/images/maria.webp](./src/assets/images/maria.webp), which is also used in the homepage availability badge, and update `portraitAlt`.
+The About page copy lives in [src/config/about.ts](./src/config/about.ts): the headline, intro, the editorial sections, and the principles. To show a portrait, add a 4:5 image to `src/assets/images/`, import it in `about.ts` as `portrait`, and update `portraitAlt`. Without one, an empty panel keeps its place.
 
-The Resume page reads [src/config/resume.ts](./src/config/resume.ts): the snapshot, experience, capabilities, education, and tools. Tool logos are SVG files in [src/assets/logos](./src/assets/logos); set `dark: true` for a logo that needs a dark tile. To offer a PDF, put it in `public/` and set `siteConfig.resumePdf` to its path, for example `/maria-resume.pdf`.
+The Resume page reads [src/config/resume.ts](./src/config/resume.ts): the snapshot, experience, capabilities, education, and tools. Tools are plain names, shown as text tiles. To offer a PDF, put it in `public/` and set `siteConfig.resumePdf` to its path, for example `/robin-schweizer-cv.pdf`: the "Télécharger le PDF" button only appears once it is set.
 
 ## Legal Page
 
@@ -180,14 +179,13 @@ Poppins (300–700) and Fraunces are self-hosted in [public/fonts](./public/font
 
 ## Icons
 
-Interface icons are SVG files in [src/icons/lucide](./src/icons/lucide) (Lucide) and brand marks in [src/icons/bootstrap](./src/icons/bootstrap) (Bootstrap Icons), rendered by [src/components/ui/Icon.astro](./src/components/ui/Icon.astro):
+Interface icons are SVG files in [src/icons/lucide](./src/icons/lucide) (Lucide), rendered by [src/components/ui/Icon.astro](./src/components/ui/Icon.astro):
 
 ```astro
 <Icon name="arrow-right" class="size-4" />
-<Icon name="social-linkedin" class="size-4" />
 ```
 
-To add an icon, save its SVG from [lucide.dev](https://lucide.dev/) into `src/icons/lucide` and use its file name. To give a new social link its own icon, add the Bootstrap SVG and map its label in [src/lib/socials.ts](./src/lib/socials.ts).
+To add an icon, save its SVG from [lucide.dev](https://lucide.dev/) into `src/icons/lucide` and use its file name. Social links in the footer are text only.
 
 ## Motion
 
