@@ -40,6 +40,5 @@ test-results
 *.sln
 *.sw?
 
-# Local AI assistant instructions
-CLAUDE.md
+# Local AI assistant settings
 .claude/
