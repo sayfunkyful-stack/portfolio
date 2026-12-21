@@ -1,0 +1,58 @@
+---
+layout: ../layouts/LegalLayout.astro
+title: Mentions légales et confidentialité
+description: Qui édite ce site, où il est hébergé, quelles données sont traitées et quels sont vos droits selon la loi suisse sur la protection des données (nLPD).
+updated: 2026-12-21
+---
+
+import { siteConfig } from '@/config/site';
+
+## Éditeur du site
+
+{siteConfig.author.name}, {siteConfig.author.role.toLowerCase()}<br />
+{siteConfig.author.location}
+
+Contact : <a href={`mailto:${siteConfig.author.email}`}>{siteConfig.author.email}</a>
+
+Ce site est un portfolio personnel. Il ne vend rien, ne contient pas de formulaire et ne nécessite aucun compte.
+
+## Hébergement
+
+**À compléter :** nom, adresse et pays de l'hébergeur (Vercel, Netlify ou Cloudflare Pages).
+
+## Données traitées
+
+### E-mails reçus
+
+Si vous m'écrivez, je reçois votre adresse e-mail, votre nom s'il apparaît dans le message, et le contenu de votre message. Ces données servent uniquement à vous répondre et à poursuivre l'échange que vous avez engagé. Elles ne sont ni vendues ni transmises à des tiers, et sont supprimées lorsqu'elles ne sont plus utiles à cet échange.
+
+### Journaux techniques de l'hébergeur
+
+Comme pour tout site web, l'hébergeur enregistre automatiquement des journaux techniques à chaque visite : adresse IP, date et heure, page demandée, type de navigateur et d'appareil. Ces journaux servent au bon fonctionnement et à la sécurité du site. Ils sont traités par l'hébergeur, selon ses propres règles de conservation.
+
+### Préférence de thème
+
+Le choix entre mode clair et mode sombre est enregistré dans le stockage local de votre navigateur (`localStorage`). Cette information reste sur votre appareil : elle n'est jamais envoyée à un serveur. Vous pouvez l'effacer à tout moment en vidant les données du site dans votre navigateur.
+
+### Ce que le site ne fait pas
+
+Ce site n'utilise pas de cookies, pas d'outil de mesure d'audience et pas de publicité. Les polices sont hébergées sur le site lui-même : aucune requête n'est envoyée à un service tiers comme Google Fonts.
+
+## Liens externes
+
+Le site contient des liens vers d'autres sites, par exemple LinkedIn. Une fois sur ces sites, ce sont leurs propres règles de confidentialité qui s'appliquent.
+
+## Vos droits
+
+Selon la loi fédérale sur la protection des données (nLPD), vous pouvez à tout moment :
+
+- demander quelles données vous concernant je traite ;
+- demander la rectification de données inexactes ;
+- demander l'effacement de vos données ou vous opposer à leur traitement ;
+- demander la remise de vos données dans un format courant.
+
+Pour exercer ces droits, écrivez-moi à <a href={`mailto:${siteConfig.author.email}`}>{siteConfig.author.email}</a>. Je réponds dans un délai de 30 jours. Si vous estimez que vos données ne sont pas traitées correctement, vous pouvez vous adresser au Préposé fédéral à la protection des données et à la transparence (PFPDT).
+
+## Responsabilité
+
+Les contenus de ce site sont rédigés avec soin, mais leur exactitude et leur exhaustivité ne peuvent être garanties. Les marques et projets présentés appartiennent à leurs propriétaires respectifs.

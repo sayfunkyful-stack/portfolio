@@ -1,3 +1,14 @@
+# Portfolio de Robin Schweizer
+
+Portfolio de **Robin Schweizer**, designer UI/UX basé à Lausanne : [robinschweizer.com](https://robinschweizer.com).
+
+Ce site est construit sur le thème **Maria** d'Andrei Alba (licence MIT), adapté au design system, aux contenus et à la langue de Robin. La documentation d'origine du thème suit ci-dessous.
+
+- Auteur du portfolio : Robin Schweizer
+- Thème d'origine : Maria, © 2026 Andrei Alba, licence MIT (voir [LICENSE](./LICENSE))
+
+---
+
 # Maria - Astro Portfolio Theme for Product Designers
 
 [![Maria theme preview](./preview.webp)](https://maria.xocoweb.workers.dev/)
@@ -13,7 +24,7 @@ Maria is a free Astro theme for UX designers, product designers, and anyone whos
 
 ## Features
 
-- A homepage with an availability badge, a large headline with a serif accent, key facts, selected case studies, services, and testimonials
+- A homepage with an availability badge, a large headline with a serif accent, key facts, selected case studies, and services
 - Case studies written in MDX, one folder per project with its images beside it, validated by a content schema
 - Case study pages with a project summary, client, year, role, duration, team, and services, a full-width cover, and a "Next case study" card
 - `Figure` and `Stats` components for framed screenshots with captions and outcome metrics, available in every case study without imports
@@ -21,9 +32,9 @@ Maria is a free Astro theme for UX designers, product designers, and anyone whos
 - A paginated work index with previous and next links
 - An About page with a portrait, editorial sections, and principles
 - A Resume page with a snapshot, experience, capabilities, education, tools, and an optional PDF download
-- A closing "Let's talk" panel above the footer on every page, with a direct email button
-- Privacy, Terms, and Cookie Policy pages written in MDX, and a designed 404 page
-- A cookie consent banner and preferences dialog with analytics and marketing categories, a small client API, and a change event
+- A closing call-to-action panel above the footer on every page, with a contact button
+- A single French legal and privacy page (Swiss nLPD) written in MDX, and a designed 404 page
+- No cookies and no analytics: the only browser storage is the color theme
 - Light and dark modes, dark by default until a visitor picks one, applied before first paint
 - A sticky header, a full-screen mobile menu built on the native dialog element, and a skip link
 - Entrance and scroll-reveal motion in CSS only, switched off for reduced-motion users
@@ -39,7 +50,7 @@ Maria is a free Astro theme for UX designers, product designers, and anyone whos
 - Tailwind CSS 4 via the Vite plugin
 - TypeScript, Astro content collections
 - `@astrojs/sitemap`, Sharp
-- Self-hosted Poppins and Fraunces, Lucide and Bootstrap Icons, each with its license notice
+- Self-hosted Poppins and Fraunces and Lucide icons, each with its license notice
 
 ## Requirements
 
@@ -73,7 +84,7 @@ npm run release:check
 
 ## Customization
 
-See [CUSTOMIZATION.md](./CUSTOMIZATION.md) for site settings, the homepage, case studies and their frontmatter, the MDX components, the About and Resume pages, legal pages, cookie consent, the theme's design tokens, fonts, icons, and dark mode.
+See [CUSTOMIZATION.md](./CUSTOMIZATION.md) for site settings, the homepage, case studies and their frontmatter, the MDX components, the About and Resume pages, the legal page, the theme's design tokens, fonts, icons, and dark mode.
 
 Set `siteConfig.siteUrl` in [src/config/site.ts](./src/config/site.ts) before building — canonical URLs, social images, the sitemap, `robots.txt`, and the structured data are all derived from it. The build is static, so any host that serves a directory works: `vercel.json` is included for Vercel and `wrangler.jsonc` for Cloudflare Workers, and Netlify, GitHub Pages, and object storage behind a CDN need no configuration beyond `npm run build`.
 
@@ -96,4 +107,3 @@ MIT — free for personal and commercial projects. See [LICENSE](./LICENSE), whi
 - [Poppins](https://github.com/itfoundry/Poppins) by Indian Type Foundry, under the SIL Open Font License
 - [Fraunces](https://github.com/undercasetype/Fraunces) by Undercase Type, under the SIL Open Font License
 - [Lucide](https://lucide.dev/), under the ISC License
-- [Bootstrap Icons](https://icons.getbootstrap.com/), under the MIT License

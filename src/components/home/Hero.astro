@@ -1,34 +1,25 @@
 ---
-import { Image } from 'astro:assets';
-import portrait from '@/assets/images/maria.webp';
 import Icon from '@/components/ui/Icon.astro';
 import { hero } from '@/config/home';
 import { siteConfig } from '@/config/site';
 ---
 
-<section class="shell pt-14 pb-20 sm:pt-20 sm:pb-28 lg:pt-24" aria-labelledby="hero-title">
+<section class="shell pt-sp-4xl pb-sp-5xl" aria-labelledby="hero-title">
   {siteConfig.availability.enabled && (
-    <p class="rise inline-flex items-center gap-3 rounded-full border border-line bg-surface py-1.5 pr-4 pl-1.5 text-sm text-body">
-      <Image
-        src={portrait}
-        alt=""
-        width={56}
-        height={56}
-        loading="eager"
-        class="size-7 rounded-full object-cover object-top"
-      />
+    <p class="rise inline-flex items-center gap-2 rounded-full border border-border-default bg-background-surface py-1.5 pr-4 pl-3 text-sm text-text-muted">
       <span class="availability-dot" aria-hidden="true" />
       {siteConfig.availability.label}
     </p>
   )}
 
-  <h1 id="hero-title" class="rise mt-8 max-w-[17ch] text-display" style="--rise-step: 1">
-    {hero.greeting} {hero.title} <span class="serif">{hero.highlight}</span>
+  <!-- prettier-ignore -->
+  <h1 id="hero-title" class="rise mt-8 text-display" style="--rise-step: 1">
+    {hero.title}<span class="serif">{hero.highlight}</span>{hero.after}
   </h1>
 
   <div class="mt-10 grid gap-12 lg:mt-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
     <div class="rise" style="--rise-step: 2">
-      <p class="max-w-xl text-lead text-body">{hero.text}</p>
+      <p class="max-w-xl text-lg text-text-muted">{hero.text}</p>
       <div class="mt-8 flex flex-wrap gap-3">
         <a class="btn btn-primary" href={hero.primary.href}>
           {hero.primary.label}
@@ -41,12 +32,12 @@ import { siteConfig } from '@/config/site';
     </div>
 
     <dl
-      class="rise grid grid-cols-3 gap-6 border-t border-line pt-6 sm:gap-10 lg:border-t-0 lg:pt-0"
+      class="rise grid grid-cols-3 gap-6 border-t border-border-default pt-6 sm:gap-10 lg:border-t-0 lg:pt-0"
       style="--rise-step: 3"
     >
       {hero.facts.map((fact) => (
         <div class="flex flex-col-reverse gap-1">
-          <dt class="max-w-[13ch] text-sm leading-snug text-muted">{fact.label}</dt>
+          <dt class="text-sm text-text-muted lg:w-37.5">{fact.label}</dt>
           <dd class="text-section">{fact.value}</dd>
         </div>
       ))}
@@ -59,7 +50,7 @@ import { siteConfig } from '@/config/site';
     position: relative;
     width: 0.5rem;
     height: 0.5rem;
-    border-radius: 999px;
+    border-radius: 50%;
     background: var(--color-primary-base);
     box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-text-default) 18%, transparent);
   }

@@ -30,5 +30,3 @@ Third-party assets bundled with this theme keep their own licenses:
   See public/fonts/fraunces/OFL.txt.
 - Lucide icons (src/icons/lucide) — ISC License.
   See src/icons/lucide/LICENSE.
-- Bootstrap Icons (src/icons/bootstrap) — MIT License.
-  See src/icons/bootstrap/LICENSE.md.

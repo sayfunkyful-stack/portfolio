@@ -13,29 +13,30 @@ interface Props {
 }
 
 const { projects, current, total } = Astro.props;
-const title = current > 1 ? `Work, page ${current} of ${total}` : 'Work';
+const title = current > 1 ? `Projets, page ${current} sur ${total}` : 'Projets';
 ---
 
 <BaseLayout
   title={title}
-  description="Selected product design case studies: dashboards, workflow tools, and mobile products, with the problem, the decisions, and the outcome."
+  description="Design systems, refontes, prototypes et automatisations : une sélection de projets de Robin Schweizer, avec le contexte et ce qui a été livré."
   prevUrl={current > 1 ? workPageHref(current - 1) : undefined}
   nextUrl={current < total ? workPageHref(current + 1) : undefined}
   structuredData={{
     '@context': 'https://schema.org',
     ...breadcrumbs([
-      { name: 'Home', href: '/' },
-      { name: 'Work', href: '/work/' },
+      { name: 'Accueil', href: '/' },
+      { name: 'Projets', href: '/work/' },
     ]),
   }}
 >
   <PageHero
-    eyebrow={current > 1 ? `Selected work, page ${current}` : 'Selected work'}
-    title="Projects that make complex things feel"
-    highlight="clear and trustworthy."
+    eyebrow={current > 1 ? `Projets, page ${current}` : 'Projets'}
+    title="Des projets menés de l'analyse"
+    highlight="au code."
+    text="Design systems, refontes, prototypes et automatisations : une sélection de projets réels et personnels, avec le contexte et ce qui a été livré."
   />
 
-  <section class="shell mt-16 sm:mt-20" aria-label="Case studies">
+  <section class="shell pt-sp-3xl" aria-label="Études de cas">
     <div class="grid gap-x-8 gap-y-16 md:grid-cols-2">
       {projects.map((project, index) => (
         <ProjectCard project={project} eager={index < 2} headingLevel="h2" />

@@ -1,39 +1,49 @@
+import type { ImageMetadata } from 'astro';
+
 export const about = {
-  eyebrow: 'About',
-  title: 'I make complicated things feel',
-  highlight: 'clear and easy to use.',
-  text: "I'm Maria, a product designer focused on turning dense workflows, fuzzy requirements, and overloaded interfaces into experiences people can navigate with confidence.",
-  portraitAlt: 'Portrait of Maria smiling at her desk',
+  eyebrow: 'À propos',
+  title: 'Je rends les interfaces complexes',
+  highlight: 'simples à utiliser.',
+  text: 'Designer UI/UX basé à Lausanne, je relie analyse, design et code pour livrer des interfaces claires et cohérentes, du premier croquis à la mise en ligne.',
+  /**
+   * Portrait au format 4:5, importé depuis `src/assets/images/`, par exemple :
+   * `import portrait from '@/assets/images/robin.webp'`. Sans portrait, un panneau vide s'affiche.
+   */
+  portrait: undefined as ImageMetadata | undefined,
+  portraitAlt: 'Portrait de Robin Schweizer',
   sections: [
     {
-      title: 'Background',
+      title: 'Parcours',
       paragraphs: [
-        "Over the last ten years I've worked across SaaS, operations platforms, and internal tools, where the design challenge is rarely about making something look good. More often it's about helping people understand what matters, what to do next, and why the product deserves their trust.",
-        'I sit somewhere between product thinking, systems design, and interface craft. I care about hierarchy, pacing, and the small decisions that make an experience feel intentional rather than merely complete.',
+        "Médiamaticien CFC, j'ai commencé par le multimédia au sens large : graphisme, production audiovisuelle, développement web, puis marketing digital.",
+        'Depuis 2025, je me concentre sur le design UI/UX : refontes de sites, design systems et prototypes, pour des mandats réels comme pour des projets personnels.',
       ],
     },
     {
-      title: 'How I work',
+      title: 'Ma méthode',
       paragraphs: [
-        'I work best in the messy middle: when requirements are incomplete, the product has started to sprawl, and the team needs someone to create clarity without oversimplifying the problem.',
-        'That usually means stepping back to understand the structure of the experience, deciding what deserves attention first, and building a visual system strong enough to carry that logic all the way to the final UI.',
+        "Je suis un processus UX complet, où chaque étape répond à la précédente et prépare la suivante, de l'analyse aux maquettes finales.",
+        'Mes design systems reposent sur Tailwind, avec des variables par breakpoint, pour que le passage au code reste fidèle à la maquette.',
       ],
     },
     {
-      title: 'Focus',
+      title: 'Mon stack',
       paragraphs: [
-        "I'm most at home in dashboards, workflow tools, AI-assisted interfaces, and products where removing friction has a measurable effect on how confident people feel.",
-        "If something is too dense, too noisy, or too hard to follow, that's usually where I do my best work.",
+        'Figma, Claude Code et le MCP Figma me permettent de passer de la maquette au code rapidement, sans sacrifier la qualité.',
+        "J'automatise aussi les tâches répétitives avec n8n et l'API Claude, pour garder mon temps pour les décisions de design.",
       ],
     },
   ],
   principles: {
-    title: 'Principles',
+    title: 'Mes principes',
     items: [
-      { title: 'Clarity over cleverness', text: 'If a pattern needs explaining, it needs redesigning.' },
-      { title: 'Design the order', text: 'Sequence and hierarchy do more than any single screen.' },
-      { title: 'Show the work early', text: 'Rough and shared beats polished and late.' },
-      { title: 'Systems, then surfaces', text: 'Good components make good screens inevitable.' },
+      {
+        title: 'Comprendre avant de dessiner',
+        text: "Chaque décision part d'une analyse : benchmark, parcours, données.",
+      },
+      { title: "Le système d'abord", text: 'Des composants solides rendent chaque écran cohérent.' },
+      { title: 'Du design au code', text: "Une maquette n'est finie que lorsqu'elle fonctionne en vrai." },
+      { title: "L'IA comme levier", text: 'Automatiser le répétitif pour garder du temps pour les choix.' },
     ],
   },
 };

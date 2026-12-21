@@ -4,7 +4,7 @@ import SectionHead from '@/components/ui/SectionHead.astro';
 import { services } from '@/config/home';
 ---
 
-<section class="shell mt-28 sm:mt-36" aria-labelledby="services-title">
+<section class="shell pt-sp-6xl" aria-labelledby="services-title">
   <SectionHead id="services-title" eyebrow={services.eyebrow} title={services.title} />
   <ul class="mt-12 grid gap-px overflow-hidden rounded-3xl border border-border-default bg-border-default sm:grid-cols-2 lg:grid-cols-4">
     {services.items.map((item) => (

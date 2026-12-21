@@ -9,7 +9,6 @@ interface Props {
 }
 
 const { closing: showClosing = true } = Astro.props;
-const { email } = siteConfig.author;
 const year = new Date().getFullYear();
 const columnTitle = 'text-sm font-medium text-text-muted';
 const footerLink = 'text-text-default transition-colors hover:text-text-muted';
@@ -24,8 +23,8 @@ const footerLink = 'text-text-default transition-colors hover:text-text-muted';
       </h2>
       <p class="mt-6 max-w-xl text-lg text-text-muted">{closing.text}</p>
       <div class="mt-10 flex flex-wrap items-center gap-3">
-        <a class="btn btn-accent" href={`mailto:${email}`}>
-          {email}
+        <a class="btn btn-accent" href={siteConfig.action.href}>
+          {siteConfig.action.label}
           <Icon name="arrow-up-right" class="icon-nudge-diagonal size-4" />
         </a>
         <a class="btn btn-ghost" href="/resume/">
@@ -106,18 +105,6 @@ const footerLink = 'text-text-default transition-colors hover:text-text-muted';
             </a>
           </li>
         ))}
-        {siteConfig.cookieConsent.enabled && (
-          <li>
-            <button
-              type="button"
-              class="transition-colors hover:text-text-default"
-              data-cookie-preferences
-              data-needs-js
-            >
-              Préférences cookies
-            </button>
-          </li>
-        )}
       </ul>
     </nav>
     <a href="#content" class="inline-flex items-center gap-1.5 transition-colors hover:text-text-default">
